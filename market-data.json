@@ -1,0 +1,12 @@
+{
+  "version": "R11",
+  "release": "preview",
+  "freshness": "snapshot",
+  "as_of": "2026-12-15",
+  "stock": {
+    "status": "withheld_pending_redistribution_rights",
+    "source": "https://www.set.or.th/en/market/product/stock/overview",
+    "records": []
+  },
+  "note": "Other snapshots require verification and redistribution review. No live feed."
+}
