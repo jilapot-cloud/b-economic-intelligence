@@ -1,6 +1,6 @@
 # Red Duck / เรดเป็ดจดให้
 
-> Thai local-first personal finance tracker, beta v0.6.1. Not a bank, gambling app, or financial advice service.
+> Thai local-first personal finance tracker, beta v0.6.3. Not a bank, gambling app, or financial advice service.
 
 - [Application](https://jilapot-cloud.github.io/b-economic-intelligence/red-duck/): income, expense, earmarked savings, race and category reports.
 - [User guide and privacy](https://jilapot-cloud.github.io/b-economic-intelligence/red-duck/about.html): calculation definitions, local data storage and limits.
