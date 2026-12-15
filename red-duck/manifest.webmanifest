@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "เรดเป็ดจดให้",
+  "short_name": "เรดเป็ด",
+  "description": "รายรับ รายจ่าย เงินออม",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#170b15",
+  "theme_color": "#170b15",
+  "icons": [
+    {
+      "src": "duck.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
