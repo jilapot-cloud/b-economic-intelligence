@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#edf4fa",
-  "theme_color": "#edf4fa",
+  "background_color": "#f8f2f0",
+  "theme_color": "#f8f2f0",
   "icons": [
     {
       "src": "duck.svg",
