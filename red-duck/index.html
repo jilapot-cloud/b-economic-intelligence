@@ -182,9 +182,41 @@ function suggest(s){
  const cat=force||best?.cat||(t==='saving'?'ออมทั่วไป':t==='release'?'ถอนเงินออม':'อื่น ๆ');
  return {type:t,cat,confidence:force||best?.score>=100?'exact':best?'guess':'default'};
 }
+
+function duckThaiInteger(s){
+ s=s.replace(/\s+/g,'');
+ const digits={หนึ่ง:1,สอง:2,สาม:3,สี่:4,ห้า:5,หก:6,เจ็ด:7,แปด:8,เก้า:9};
+ const pattern=/^(?:(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)?แสน)?(?:(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)?หมื่น)?(?:(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)?พัน)?(?:(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)?ร้อย)?(?:(หนึ่ง|ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)?สิบ)?(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|เอ็ด)?$/;
+ const m=s.match(pattern);if(!m||!s)return null;
+ let n=0;
+ for(const [i,u,v] of [[1,'แสน',100000],[2,'หมื่น',10000],[3,'พัน',1000],[4,'ร้อย',100],[5,'สิบ',10]])if(s.includes(u))n+=(m[i]==='ยี่'?2:digits[m[i]]||1)*v;
+ if(m[6]==='เอ็ด'&&n===0)return null;
+ n+=m[6]==='เอ็ด'?1:digits[m[6]]||0;
+ return n>0?n:null;
+}
 function duckAmountText(raw){
- // Normalize Thai digits and clear numeric units; never infer missing amounts.
- return raw.replace(/[๐-๙]/g,x=>String('๐๑๒๓๔๕๖๗๘๙'.indexOf(x))).replace(/\u00a0/g,' ').replace(/(\d)\s*(?:บ\.|฿)(?=\s|$)/g,'$1 บาท');
+ let invalid=false;
+ let text=raw.replace(/[๐-๙]/g,x=>String('๐๑๒๓๔๕๖๗๘๙'.indexOf(x))).replace(/\u00a0/g,' ').replace(/(\d)\s*(?:บ\.|฿)(?=\s|$)/g,'$1 บาท');
+ // Convert complete, explicit Thai number words ending in บาท. No fuzzy amount guesses.
+ text=text.replace(/(?:ศูนย์|หนึ่ง|เอ็ด|สอง|ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน|จุด|\s)+(?=บาท)/g,(m,offset,whole)=>{
+  if(!m.trim())return m;
+  if(/\d\s*$/.test(whole.slice(0,offset))){invalid=true;return m}
+  const n=duckThaiInteger(m);if(n===null){invalid=true;return m}return ' '+n+' ';
+ });
+ return invalid?null:text;
+}
+function duckParseEntries(raw){
+ const txt=duckAmountText(raw.trim());if(!txt)return null;
+ const matches=[...txt.matchAll(/([^0-9]+?)\s*(\d[\d,]*(?:\.\d{1,2})?)(?:\s*บาท)?(?=\s|[^\d.]|$)/g)];
+ if(!matches.length||matches.length>20||/(?:^|\s)[-−]\s*\d|\d\s*[\/\-]\s*\d|\d\s*(?:ร้อย|พัน|หมื่น|แสน|ล้าน|จุด|สตางค์)|\d\s*,\s+\d/.test(txt)||matches[0].index!==0||txt.slice(matches.at(-1).index+matches.at(-1)[0].length).trim()!=='')return null;
+ let cursor=0,rows=[];
+ for(const m of matches){
+  if(m.index!==cursor)return null;cursor=m.index+m[0].length;
+  const note=m[1].trim().replace(/^(?:(?:บาท|และ|,|;|\n)\s*)+/,'').trim(),amount=Number(m[2].replace(/,/g,''));
+  if(!note||note.length>100||/บาท|[-−]\s*$/.test(note)||!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(m[2])||!Number.isFinite(amount)||amount<=0||amount>999999999)return null;
+  rows.push({note,amount});
+ }
+ return rows;
 }
 
 function duckMicStatus(code){
@@ -286,9 +318,9 @@ function attachDuckVoice(b,ta,onChange,onComplete){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopDuckMicProbe();cancelDuckVoice()}});window.addEventListener('pagehide',()=>{stopDuckMicProbe();cancelDuckVoice()});
 
-function smart(){const b=show('พูด / พิมพ์ ให้เป็ดจด');b.append(el('p','report-note','พูดหรือพิมพ์ได้เลย · เป็ดเดาหมวดให้ ตรวจยอดก่อนยืนยัน'));let ta=el('textarea');ta.rows=3;ta.placeholder='กินข้าว 60 บาท ออม 500 บาท';ta.setAttribute('aria-label','ข้อความรายการ');const preview=el('div');let debounce=0;const clearPreview=()=>{clearTimeout(debounce);preview.replaceChildren()};attachDuckVoice(b,ta,clearPreview,()=>{if(ta.isConnected)propose()});b.append(ta);ta.addEventListener('input',()=>{clearPreview();debounce=setTimeout(()=>{if(ta.isConnected&&ta.value.trim())propose()},650)});const propose=()=>{if(duckMicProbe){toast('กรุณาหยุดทดสอบไมค์ก่อน');return}if(duckVoiceSession){toast('กรุณาหยุดพูดและรอถอดเสียงให้เสร็จก่อน');return}preview.replaceChildren();const txt=duckAmountText(ta.value.trim());const matches=[...txt.matchAll(/([^0-9]+?)\s*(\d[\d,]*(?:\.\d{1,2})?)(?:\s*บาท)?(?=\s|[^\d.]|$)/g)];if(!matches.length||matches.length>20||/(?:^|\s)-\s*\d|\d\s*[\/\-]\s*\d|\d\s*(?:พัน|หมื่น|แสน|ล้าน)/.test(txt)||txt.slice((matches.at(-1)?.index||0)+(matches.at(-1)?.[0].length||0)).trim().replace(/^บาท\s*/,'')!==''){preview.append(el('p','red','กรุณาพิมพ์ชื่อรายการตามด้วยจำนวนเงิน (ไม่เกิน 20 รายการ)'));return;}let rows=[];for(const match of matches){const note=match[1].trim().replace(/^(?:บาท|และ|,|;|\n)\s*/,'').slice(0,100),amount=Number(match[2].replace(/,/g,''));if(!note||/[-−]\s*$/.test(note)||!/^\d+(?:\.\d{1,2})?$|^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(match[2])||!Number.isFinite(amount)||amount<=0||amount>999999999){preview.replaceChildren(el('p','red','พบจำนวนเงินไม่ถูกต้อง กรุณาตรวจข้อความ'));return;}const s=suggest(note),d=el('div','smart-row');d.append(el('b','',note+' · '+fmt(amount)));if(s.confidence!=='learned'&&s.confidence!=='exact')d.append(el('small','report-note','เป็ดเดาหมวดให้ · เปลี่ยนได้'));const type=el('select'),cat=el('select');type.setAttribute('aria-label','ประเภทรายการ '+note);cat.setAttribute('aria-label','หมวด '+note);function opt(q,v,label){let o=el('option','',label);o.value=v;q.append(o)}opt(type,'','เลือกประเภท');for(const k of Object.keys(catalog))opt(type,k,names[k]);type.value=s.type;function update(c){cat.replaceChildren();opt(cat,'','เลือกหมวดหมู่');for(const a of cats[type.value]||[]){const m=meta(type.value,a);opt(cat,a,m[1]+' '+a)}cat.value=c|| (type.value==='saving'?'ออมทั่วไป':type.value==='release'?'ถอนเงินออม':'อื่น ๆ');}update(s.cat);type.onchange=()=>update('');d.append(type,cat);preview.append(d);rows.push({note,amount,type,cat});}
+function smart(){const b=show('พูด / พิมพ์ ให้เป็ดจด');b.append(el('p','report-note','พูดหรือพิมพ์ได้เลย · เป็ดเดาหมวดให้ ตรวจยอดก่อนยืนยัน'));let ta=el('textarea');ta.rows=3;ta.placeholder='กินข้าว 60 บาท ออม 500 บาท';ta.setAttribute('aria-label','ข้อความรายการ');const preview=el('div');let debounce=0;const clearPreview=()=>{clearTimeout(debounce);preview.replaceChildren()};attachDuckVoice(b,ta,clearPreview,()=>{if(ta.isConnected)propose()});b.append(ta);ta.addEventListener('input',()=>{clearPreview();debounce=setTimeout(()=>{if(ta.isConnected&&ta.value.trim())propose()},650)});const propose=()=>{if(duckMicProbe){toast('กรุณาหยุดทดสอบไมค์ก่อน');return}if(duckVoiceSession){toast('กรุณาหยุดพูดและรอถอดเสียงให้เสร็จก่อน');return}preview.replaceChildren();const parsed=duckParseEntries(ta.value);if(!parsed){preview.append(el('p','report-note','ลองใส่ชื่อรายการและยอดที่ชัดเจน เช่น ออม 500 บาท · เป็ดไม่เดาจำนวนเงิน'));return;}let rows=[];for(const {note,amount} of parsed){const s=suggest(note),d=el('div','smart-row');d.append(el('b','',note+' · '+fmt(amount)));if(s.confidence!=='learned'&&s.confidence!=='exact')d.append(el('small','report-note','เป็ดเดาหมวดให้ · เปลี่ยนได้'));const type=el('select'),cat=el('select');type.setAttribute('aria-label','ประเภทรายการ '+note);cat.setAttribute('aria-label','หมวด '+note);function opt(q,v,label){let o=el('option','',label);o.value=v;q.append(o)}opt(type,'','เลือกประเภท');for(const k of Object.keys(catalog))opt(type,k,names[k]);type.value=s.type;function update(c){cat.replaceChildren();opt(cat,'','เลือกหมวดหมู่');for(const a of cats[type.value]||[]){const m=meta(type.value,a);opt(cat,a,m[1]+' '+a)}cat.value=c|| (type.value==='saving'?'ออมทั่วไป':type.value==='release'?'ถอนเงินออม':'อื่น ๆ');}update(s.cat);type.onchange=()=>update('');d.append(type,cat);preview.append(d);rows.push({note,amount,type,cat});}
  preview.append(el('p','report-note','เลือกหรือแก้ไขประเภทและหมวดให้ครบ · บันทึกวันที่วันนี้'));
- action(preview,'ยืนยัน '+rows.length+' รายการ',()=>{if(rows.some(x=>!x.type.value||!x.cat.value)){toast('เลือกประเภทและหมวดให้ครบ');return;}let date=now(),newRows=rows.map(x=>make(x.type.value,round(x.amount),x.cat.value,date,x.note)),a=(state.mode==='demo'?[]:entries()).concat(newRows);if(!validSavings(a)){toast('ถอนออมเกินยอดที่กันไว้');return;}if(newRows.some(x=>x.type==='saving')){let q=totals(a.filter(x=>x.date<=date));if(q.income-q.expense-q.saving<0){toast('เงินที่ใช้ได้ไม่เพียงพอสำหรับกันออม');return;}}let learn=Object.assign(Object.create(null),state.learn||{});for(const x of newRows)learn[x.note.toLowerCase().replace(/\s+/g,'').slice(0,100)]={type:x.type,cat:x.cat};state.learn=Object.fromEntries(Object.entries(learn).slice(-500));state.real=a;state.mode='real';state.demo=[];period=date.slice(0,7);close();render();toast(storageOK?'จดและเซฟแล้ว':'จดแล้ว แต่ยังไม่เซฟ โปรดสำรองข้อมูล');});
+ action(preview,'ยืนยัน '+rows.length+' รายการ',()=>{if(rows.some(x=>!x.type.value||!x.cat.value)){toast('เลือกประเภทและหมวดให้ครบ');return;}let date=now(),newRows=rows.map(x=>make(x.type.value,round(x.amount),x.cat.value,date,x.note)),a=(state.mode==='demo'?[]:entries()).concat(newRows);if(!validSavings(a)){toast('ถอนออมเกินยอดที่กันไว้');return;}if(newRows.some(x=>x.type==='saving')){let q=totals(a.filter(x=>x.date<=date));if(q.income-q.expense-q.saving<0){toast('เงินที่ใช้ได้ไม่พอ · หากมีเงินเดิม ให้จดเงินยกมาก่อน');return;}}let learn=Object.assign(Object.create(null),state.learn||{});for(const x of newRows)learn[x.note.toLowerCase().replace(/\s+/g,'').slice(0,100)]={type:x.type,cat:x.cat};state.learn=Object.fromEntries(Object.entries(learn).slice(-500));state.real=a;state.mode='real';state.demo=[];period=date.slice(0,7);close();render();toast(storageOK?'จดและเซฟแล้ว':'จดแล้ว แต่ยังไม่เซฟ โปรดสำรองข้อมูล');});
  };b.append(preview);if(state.mode==='demo')b.append(el('p','report-note','เมื่อยืนยันครั้งแรก ข้อมูลตัวอย่างทั้งหมดจะหายไป'));}
 $('smartOpen').onclick=smart;
 document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>setRange(b.dataset.range));$('prevMonth').onclick=()=>shiftRange(-1);$('nextMonth').onclick=()=>shiftRange(1);$('raceDate').onchange=e=>{if(e.target.value){scopeDay=e.target.value;period=scopeDay.slice(0,7);render()}};$('raceYear').onchange=e=>{if(e.target.value){period=e.target.value+period.slice(4);render()}};
