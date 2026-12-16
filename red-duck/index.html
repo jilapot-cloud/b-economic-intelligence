@@ -212,6 +212,10 @@ body{background:#f5e9e5}.app{background:radial-gradient(ellipse at 20% 0,#f4d5db
 @media(max-height:690px){#home .focus-card .home-news{display:none}#home .focus-card{min-height:112px;padding:4px 6px}#home .focus-tabs button{min-height:30px;font-size:11px}#home .focus-page .chart-title{min-height:24px}}
 @media(max-height:560px){#home .focus-card{min-height:98px}#home .focus-tabs button{min-height:28px;padding:3px 5px}#home .focus-page .chart-title{min-height:21px;font-size:11px}#home .focus-page .legend{font-size:10px}}
 @media(max-height:485px){#home .focus-card{flex:none;height:164px}}
+
+#home .focus-card .home-news button{flex:none}#home .focus-page .chart-title{width:100%;justify-content:flex-start}#home .focus-page .recent-head .chart-title{width:100%}#home .focus-page .chart{aspect-ratio:auto}#home #focusDonut .legend .focus-cat{width:100%}
+@media(max-height:690px){#home .focus-card .home-news{display:flex;min-height:25px}#home .focus-card .home-news button{min-height:24px;padding:2px 7px}}
+@media(max-height:560px){#home .focus-card .home-news{display:none}}
 </style></head><body><main class="app"><header class="top signature-top royal-top full-banner"><h1 class="visually-hidden">REDPED เรดเป็ดจดให้</h1><img class="full-logo" src="royal-banner.webp" width="440" height="185" alt="REDPED เรดเป็ดจดให้ Finance Coach — เป็ดแดงนักบินกางปีกครบ"></header>
 <div class="period"><div><button id="prevMonth" aria-label="เดือนก่อน">‹</button> <label class="month-display"><span id="monthThai">ธันวาคม</span><input id="month" type="month" aria-label="เลือกเดือน"><input id="raceDate" type="date" aria-label="เลือกวัน" hidden><select id="raceYear" aria-label="เลือกปี" hidden></select></label> <button id="nextMonth" aria-label="เดือนถัดไป">›</button></div><div class="period-status"><button id="modeBadge" class="status" data-go="settings" aria-label="บัญชีของฉันและตั้งค่า">ตัวอย่าง</button><small id="storageBadge" role="status" aria-live="polite">ตรวจสอบการบันทึก…</small></div></div>
 <section class="view" id="home">
@@ -555,7 +559,7 @@ function renderHomeHighlights(t){
  $('homeTopCategory').textContent=v.top?'จ่ายสูงสุด '+v.top[0]+' '+fmt(v.top[1]):'ยังไม่มีรายจ่าย';
 }
 
-function focusSize(id){const r=$(id).getBoundingClientRect();return {w:Math.max(260,Math.round(r.width)||360),h:Math.max(80,Math.round(r.height)||140)}}
+function focusSize(id){const r=$(id).getBoundingClientRect();return {w:Math.max(id==='donut'?100:260,Math.round(r.width)||(id==='donut'?170:360)),h:Math.max(55,Math.round(r.height)||140)}}
 function focusTrendMarkup(data,w,h){
  const hi=Math.max(1,...data.flatMap(x=>[x.income,x.expense,x.available])),lo=Math.min(0,...data.map(x=>x.available)),span=hi-lo,L=43,R=w-12,T=10,B=h-21,step=(R-L)/6,Y=v=>B-(v-lo)/span*(B-T),X=i=>L+(i+.5)*step,z=Y(0),bw=Math.min(16,step*.27);
  let s='<defs><linearGradient id="rIn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#91c2a3"/><stop offset="1" stop-color="#246c54"/></linearGradient><linearGradient id="rOut" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e49ca8"/><stop offset="1" stop-color="#a02e49"/></linearGradient></defs>';
@@ -568,7 +572,7 @@ function focusTrendMarkup(data,w,h){
 }
 function royalTrend(){const {w,h}=focusSize('trend');$('trend').setAttribute('viewBox','0 0 '+w+' '+h);svg('trend',focusTrendMarkup(sixMonthData(entries(),period),w,h))}
 function donut(){
- const c=categories(),total=c.reduce((s,x)=>s+x[1],0),{w,h}=focusSize('donut'),cx=w/2,cy=h/2,r=Math.max(20,Math.min(h*.36,w*.34)),stroke=Math.max(10,r*.32);
+ const c=categories(),total=c.reduce((s,x)=>s+x[1],0),{w,h}=focusSize('donut'),cx=w/2,cy=h/2,r=Math.max(16,Math.min(h*.40,w*.37)),stroke=Math.max(10,r*.32);
  let off=0,s='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#f0e1e1" stroke-width="'+stroke+'"/>';
  for(const [i,[n,v]] of c.entries()){const p=v/total*100,gap=c.length>1?Math.min(.6,p*.15):0;s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+palette[i%palette.length]+'" stroke-width="'+stroke+'" pathLength="100" stroke-dasharray="'+(p-gap)+' '+(100-p+gap)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';off+=p}
  s+='<text x="'+cx+'" y="'+(cy+3)+'" fill="#59303e" text-anchor="middle" font-size="'+Math.min(22,r*.48)+'" font-weight="800">'+esc(short(total))+'</text><text x="'+cx+'" y="'+(cy+17)+'" fill="#725d63" text-anchor="middle" font-size="10">บาท</text>';
