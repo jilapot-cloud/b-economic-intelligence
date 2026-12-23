@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "station": "TA100220",
+      "time": "2026-12-23T15:40:44.971492+07:00",
+      "hash": "56eb3f33a890f97aa3f2f0ebfa0aed16963c59a427999bd45a63a372c18a2aaf",
+      "rgb": [
+        86,
+        83,
+        68
+      ],
+      "hex": "#565344",
+      "roi": [
+        0.3,
+        0.6,
+        0.65,
+        0.82
+      ],
+      "quality": "uncalibrated",
+      "pixels": 30431
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-23T15:40:44.971492+07:00",
+      "hash": "4c5c0879a7095a76edf6336e26d48b6d869ebfc8394c0e7d950ec4eb01d2175f",
+      "rgb": [
+        146,
+        153,
+        140
+      ],
+      "hex": "#92998c",
+      "roi": [
+        0.58,
+        0.57,
+        0.88,
+        0.78
+      ],
+      "quality": "uncalibrated",
+      "pixels": 34860
+    }
+  ],
+  "attempts": [
+    {
+      "station": "TA100220",
+      "time": "2026-12-23T15:40:44.971492+07:00",
+      "status": "candidate"
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-23T15:40:44.971492+07:00",
+      "status": "candidate"
+    }
+  ]
+}
