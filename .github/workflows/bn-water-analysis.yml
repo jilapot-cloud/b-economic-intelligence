@@ -1,0 +1,30 @@
+name: BN Water analysis
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5,20,35 2,5,8 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: bn-water-analysis
+  cancel-in-progress: false
+jobs:
+  analyze:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyze camera images
+        run: |
+          if [ "$(TZ=Asia/Bangkok date +%Y%m%d)" -gt 20261229 ]; then exit 0; fi
+          python -m pip install Pillow
+          python bn-water-what/analyze.py
+      - name: Publish observation log
+        run: |
+          test -f bn-water-what/observations.json || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bn-water-what/observations.json
+          git diff --cached --quiet || git commit -m "Update BN water observations"
+          git push
