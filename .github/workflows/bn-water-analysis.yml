@@ -2,7 +2,15 @@ name: BN Water analysis
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5,20,35 2,5,8 * * *'
+    - cron: '5 2 * * *'
+    - cron: '20 2 * * *'
+    - cron: '35 2 * * *'
+    - cron: '5 5 * * *'
+    - cron: '20 5 * * *'
+    - cron: '35 5 * * *'
+    - cron: '5 8 * * *'
+    - cron: '20 8 * * *'
+    - cron: '35 8 * * *'
 permissions:
   contents: write
 concurrency:
@@ -14,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Analyze camera images
         run: |
           if [ "$(TZ=Asia/Bangkok date +%Y%m%d)" -gt 20261229 ]; then exit 0; fi
