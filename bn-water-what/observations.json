@@ -151,6 +151,44 @@
       ],
       "quality": "uncalibrated",
       "pixels": 35109
+    },
+    {
+      "station": "TA100220",
+      "time": "2026-12-25T16:21:54.163708+07:00",
+      "hash": "fb431cd693eb10356ed1db7c837ea0ebb0f9b12049ad021d70a8cb56feaf7670",
+      "rgb": [
+        88,
+        88,
+        72
+      ],
+      "hex": "#585848",
+      "roi": [
+        0.3,
+        0.6,
+        0.65,
+        0.82
+      ],
+      "quality": "uncalibrated",
+      "pixels": 31497
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-25T16:21:54.163708+07:00",
+      "hash": "291da9de2538f02c589d52fd961cc8864a761ac108b33a430e24fdf97870d1e7",
+      "rgb": [
+        146,
+        143,
+        134
+      ],
+      "hex": "#928f86",
+      "roi": [
+        0.58,
+        0.57,
+        0.88,
+        0.78
+      ],
+      "quality": "uncalibrated",
+      "pixels": 35189
     }
   ],
   "attempts": [
@@ -192,6 +230,16 @@
     {
       "station": "TA100218",
       "time": "2026-12-25T16:11:52.786719+07:00",
+      "status": "candidate"
+    },
+    {
+      "station": "TA100220",
+      "time": "2026-12-25T16:21:54.163708+07:00",
+      "status": "candidate"
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-25T16:21:54.163708+07:00",
       "status": "candidate"
     }
   ]
