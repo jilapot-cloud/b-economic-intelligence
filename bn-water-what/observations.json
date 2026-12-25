@@ -481,6 +481,16 @@
       "station": "TA100218",
       "time": "2026-12-25T22:48:07.404938+07:00",
       "status": "candidate"
+    },
+    {
+      "station": "TA100220",
+      "time": "2026-12-25T22:56:42.476793+07:00",
+      "status": "duplicate"
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-25T22:56:42.476793+07:00",
+      "status": "duplicate"
     }
   ],
   "roi_trials": [
