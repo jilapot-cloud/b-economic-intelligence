@@ -11,6 +11,8 @@ data=json.loads(dest.read_text()) if dest.exists() else {'records':[],'attempts'
 now=datetime.now(ZoneInfo('Asia/Bangkok'))
 # Candidate regions only; require visual calibration before reporting river color.
 regions={'TA100220':(.30,.60,.65,.82),'TA100218':(.58,.57,.88,.78)}
+trial_regions={'TA100220':[(.08,.55,.16,.63),(.19,.54,.27,.62),(.30,.55,.38,.63),(.10,.65,.18,.73),(.23,.65,.31,.73),(.34,.65,.42,.73),(.08,.80,.16,.88),(.22,.81,.30,.89),(.60,.58,.68,.66),(.60,.76,.68,.84)],'TA100218':[(.35,.55,.41,.63),(.43,.54,.49,.62),(.35,.66,.41,.74),(.44,.66,.50,.74),(.54,.84,.60,.92),(.63,.83,.69,.91),(.71,.83,.77,.91),(.80,.67,.86,.75),(.84,.53,.90,.61),(.90,.65,.96,.73)]}
+data.setdefault('roi_trials',[])
 for station,roi in regions.items():
     attempt={'station':station,'time':now.isoformat()}
     try:
@@ -19,6 +21,19 @@ for station,roi in regions.items():
             raw=response.read(10000001)
         if len(raw)>10000000: raise ValueError('image too large')
         digest=hashlib.sha256(raw).hexdigest()
+        if not any(t['station']==station and t['hash']==digest for t in data['roi_trials']):
+            with Image.open(io.BytesIO(raw)) as im:
+                if im.format not in ('JPEG','PNG'): raise ValueError('invalid format')
+                im=im.convert('RGB')
+                w,h=im.size
+                samples=[]
+                for i,box in enumerate(trial_regions[station],1):
+                    patch=im.crop(tuple(round(v*s) for v,s in zip(box,(w,h,w,h))))
+                    pixels=list(patch.getdata())
+                    good=[p for p in pixels if max(p)<245 and min(p)>15]
+                    rgb=[round(median(p[k] for p in good)) for k in range(3)] if good else None
+                    samples.append({'id':i,'roi':box,'rgb':rgb,'usable_fraction':round(len(good)/len(pixels),4),'dark_fraction':round(sum(max(p)<60 for p in pixels)/len(pixels),4),'bright_fraction':round(sum(max(p)>=245 for p in pixels)/len(pixels),4)})
+                data['roi_trials'].append(dict(attempt,hash=digest,regions=samples,quality='experimental_not_shadow_validated'))
         if any(r['station']==station and r['hash']==digest for r in data['records']):
             attempt['status']='duplicate'
         else:
