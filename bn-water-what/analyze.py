@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from PIL import Image
-from statistics import median
+from statistics import median, pstdev
 
 root=Path(__file__).parent
 dest=root/'observations.json'
@@ -32,8 +32,11 @@ for station,roi in regions.items():
                     pixels=list(patch.getdata())
                     good=[p for p in pixels if max(p)<245 and min(p)>15]
                     rgb=[round(median(p[k] for p in good)) for k in range(3)] if good else None
-                    samples.append({'id':i,'roi':box,'rgb':rgb,'usable_fraction':round(len(good)/len(pixels),4),'dark_fraction':round(sum(max(p)<60 for p in pixels)/len(pixels),4),'bright_fraction':round(sum(max(p)>=245 for p in pixels)/len(pixels),4)})
-                data['roi_trials'].append(dict(attempt,hash=digest,regions=samples,quality='experimental_not_shadow_validated'))
+                    gray=list(patch.convert('L').getdata())
+                    gm=median(gray)
+                    gray_stats={'median':gm,'std':round(pstdev(gray),3),'mad':median(abs(v-gm) for v in gray),'dark_fraction':round(sum(v<60 for v in gray)/len(gray),4),'bright_fraction':round(sum(v>=235 for v in gray)/len(gray),4)}
+                    samples.append({'gray':gray_stats,'id':i,'roi':box,'rgb':rgb,'usable_fraction':round(len(good)/len(pixels),4),'dark_fraction':round(sum(max(p)<60 for p in pixels)/len(pixels),4),'bright_fraction':round(sum(max(p)>=245 for p in pixels)/len(pixels),4)})
+                data['roi_trials'].append(dict(attempt,hash=digest,regions=samples,quality='experimental_not_shadow_validated',method='multi_roi_gray_v1'))
         if any(r['station']==station and r['hash']==digest for r in data['records']):
             attempt['status']='duplicate'
         else:
