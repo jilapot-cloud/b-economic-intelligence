@@ -493,6 +493,44 @@
       ],
       "quality": "uncalibrated",
       "pixels": 35400
+    },
+    {
+      "station": "TA100220",
+      "time": "2026-12-26T18:46:53.214762+07:00",
+      "hash": "fda353b3e10b67bb08259fa8a7c7e3f9bb05a11d04a8488b209940aa79689977",
+      "rgb": [
+        41,
+        44,
+        27
+      ],
+      "hex": "#292c1b",
+      "roi": [
+        0.3,
+        0.6,
+        0.65,
+        0.82
+      ],
+      "quality": "uncalibrated",
+      "pixels": 20128
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-26T18:46:53.214762+07:00",
+      "hash": "eec1da3ba1dd6f830bc09c82586cc66f25bf3a1c99c96888cdf250212c063ce5",
+      "rgb": [
+        95,
+        90,
+        68
+      ],
+      "hex": "#5f5a44",
+      "roi": [
+        0.58,
+        0.57,
+        0.88,
+        0.78
+      ],
+      "quality": "uncalibrated",
+      "pixels": 35399
     }
   ],
   "attempts": [
@@ -644,6 +682,16 @@
     {
       "station": "TA100218",
       "time": "2026-12-26T18:34:39.179329+07:00",
+      "status": "candidate"
+    },
+    {
+      "station": "TA100220",
+      "time": "2026-12-26T18:46:53.214762+07:00",
+      "status": "candidate"
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-26T18:46:53.214762+07:00",
       "status": "candidate"
     }
   ],
@@ -13505,6 +13553,1607 @@
           "hsv_saturation": 107.5,
           "histogram_entropy": 4.97555,
           "texture_gradient": 0.0
+        }
+      },
+      "quality": "experimental_not_shadow_validated",
+      "method": "multi_roi_fusion_v2"
+    },
+    {
+      "station": "TA100220",
+      "time": "2026-12-26T18:46:53.214762+07:00",
+      "hash": "fda353b3e10b67bb08259fa8a7c7e3f9bb05a11d04a8488b209940aa79689977",
+      "regions": [
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                196,
+                0,
+                120,
+                12842,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 140.0,
+              "value_median": 20.0
+            },
+            "lab": {
+              "L": 5.882,
+              "a": -2.0,
+              "b": 5.0
+            },
+            "histogram": {
+              "bins": [
+                4142,
+                8767,
+                247,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 2.4092
+            },
+            "texture": {
+              "gradient_median": 0
+            }
+          },
+          "gray": {
+            "median": 18.0,
+            "std": 4.249,
+            "mad": 1.0,
+            "dark_fraction": 1.0,
+            "bright_fraction": 0.0
+          },
+          "id": 1,
+          "roi": [
+            0.08,
+            0.55,
+            0.16,
+            0.63
+          ],
+          "rgb": [
+            30,
+            32,
+            21
+          ],
+          "usable_fraction": 0.0354,
+          "dark_fraction": 1.0,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                0,
+                0,
+                13311,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 140,
+              "value_median": 20
+            },
+            "lab": {
+              "L": 5.882,
+              "a": -2,
+              "b": 5
+            },
+            "histogram": {
+              "bins": [
+                1577,
+                11226,
+                312,
+                159,
+                34,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 2.9517
+            },
+            "texture": {
+              "gradient_median": 0.0
+            }
+          },
+          "gray": {
+            "median": 18,
+            "std": 6.421,
+            "mad": 0,
+            "dark_fraction": 0.9955,
+            "bright_fraction": 0.0
+          },
+          "id": 2,
+          "roi": [
+            0.19,
+            0.54,
+            0.27,
+            0.62
+          ],
+          "rgb": [
+            31,
+            33,
+            22
+          ],
+          "usable_fraction": 0.0806,
+          "dark_fraction": 0.9945,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                0,
+                104,
+                13130,
+                4,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 140.0,
+              "value_median": 20.0
+            },
+            "lab": {
+              "L": 5.882,
+              "a": -2.0,
+              "b": 5.0
+            },
+            "histogram": {
+              "bins": [
+                1320,
+                11042,
+                539,
+                215,
+                90,
+                14,
+                11,
+                10,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 3.6126
+            },
+            "texture": {
+              "gradient_median": 0.0
+            }
+          },
+          "gray": {
+            "median": 18.0,
+            "std": 9.079,
+            "mad": 3.0,
+            "dark_fraction": 0.9875,
+            "bright_fraction": 0.0
+          },
+          "id": 3,
+          "roi": [
+            0.3,
+            0.55,
+            0.38,
+            0.63
+          ],
+          "rgb": [
+            29,
+            31,
+            20
+          ],
+          "usable_fraction": 0.1441,
+          "dark_fraction": 0.9842,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                111,
+                123,
+                13010,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 112.0,
+              "value_median": 26.0
+            },
+            "lab": {
+              "L": 8.627,
+              "a": -3.0,
+              "b": 6.0
+            },
+            "histogram": {
+              "bins": [
+                157,
+                9650,
+                2297,
+                806,
+                222,
+                104,
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 4.2952
+            },
+            "texture": {
+              "gradient_median": 0.0
+            }
+          },
+          "gray": {
+            "median": 24.0,
+            "std": 12.052,
+            "mad": 4.0,
+            "dark_fraction": 0.9641,
+            "bright_fraction": 0.0
+          },
+          "id": 4,
+          "roi": [
+            0.1,
+            0.65,
+            0.18,
+            0.73
+          ],
+          "rgb": [
+            33,
+            35,
+            22
+          ],
+          "usable_fraction": 0.4395,
+          "dark_fraction": 0.9534,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                32,
+                0,
+                71,
+                13018,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                21,
+                14,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 112.0,
+              "value_median": 25.0
+            },
+            "lab": {
+              "L": 8.235,
+              "a": -3.0,
+              "b": 6.0
+            },
+            "histogram": {
+              "bins": [
+                600,
+                11547,
+                688,
+                168,
+                75,
+                42,
+                20,
+                10,
+                7,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 3.4251
+            },
+            "texture": {
+              "gradient_median": 0
+            }
+          },
+          "gray": {
+            "median": 23.0,
+            "std": 9.377,
+            "mad": 2.0,
+            "dark_fraction": 0.9858,
+            "bright_fraction": 0.0
+          },
+          "id": 5,
+          "roi": [
+            0.23,
+            0.65,
+            0.31,
+            0.73
+          ],
+          "rgb": [
+            28,
+            30,
+            19
+          ],
+          "usable_fraction": 0.1846,
+          "dark_fraction": 0.9835,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                0,
+                0,
+                13158,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 112.0,
+              "value_median": 25.0
+            },
+            "lab": {
+              "L": 8.235,
+              "a": -3.0,
+              "b": 6.0
+            },
+            "histogram": {
+              "bins": [
+                161,
+                12359,
+                638,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 2.9758
+            },
+            "texture": {
+              "gradient_median": 0
+            }
+          },
+          "gray": {
+            "median": 23.0,
+            "std": 3.892,
+            "mad": 2.0,
+            "dark_fraction": 1.0,
+            "bright_fraction": 0.0
+          },
+          "id": 6,
+          "roi": [
+            0.34,
+            0.65,
+            0.42,
+            0.73
+          ],
+          "rgb": [
+            28,
+            30,
+            19
+          ],
+          "usable_fraction": 0.3339,
+          "dark_fraction": 1.0,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                110,
+                218,
+                182,
+                12523,
+                3,
+                2,
+                12,
+                7,
+                0,
+                0,
+                21,
+                14,
+                0,
+                0,
+                8,
+                58
+              ],
+              "saturation_median": 96.0,
+              "value_median": 33.0
+            },
+            "lab": {
+              "L": 12.157,
+              "a": -3.0,
+              "b": 7.0
+            },
+            "histogram": {
+              "bins": [
+                503,
+                6416,
+                4422,
+                1172,
+                557,
+                80,
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 5.5122
+            },
+            "texture": {
+              "gradient_median": 1
+            }
+          },
+          "gray": {
+            "median": 30.0,
+            "std": 13.884,
+            "mad": 7.0,
+            "dark_fraction": 0.9352,
+            "bright_fraction": 0.0
+          },
+          "id": 7,
+          "roi": [
+            0.08,
+            0.8,
+            0.16,
+            0.88
+          ],
+          "rgb": [
+            35,
+            37,
+            24
+          ],
+          "usable_fraction": 0.6904,
+          "dark_fraction": 0.9176,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                0,
+                0,
+                13244,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 93.0,
+              "value_median": 33.0
+            },
+            "lab": {
+              "L": 12.157,
+              "a": -3.0,
+              "b": 7.0
+            },
+            "histogram": {
+              "bins": [
+                34,
+                6807,
+                6149,
+                198,
+                56,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 3.8156
+            },
+            "texture": {
+              "gradient_median": 0.0
+            }
+          },
+          "gray": {
+            "median": 31.0,
+            "std": 6.517,
+            "mad": 3.0,
+            "dark_fraction": 0.9944,
+            "bright_fraction": 0.0
+          },
+          "id": 8,
+          "roi": [
+            0.22,
+            0.81,
+            0.3,
+            0.89
+          ],
+          "rgb": [
+            33,
+            35,
+            23
+          ],
+          "usable_fraction": 0.8416,
+          "dark_fraction": 0.9931,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                210,
+                778,
+                1146,
+                10664,
+                153,
+                66,
+                16,
+                2,
+                0,
+                0,
+                62,
+                60,
+                1,
+                0,
+                197,
+                43
+              ],
+              "saturation_median": 93.0,
+              "value_median": 37.0
+            },
+            "lab": {
+              "L": 13.725,
+              "a": -3.0,
+              "b": 7.0
+            },
+            "histogram": {
+              "bins": [
+                458,
+                5290,
+                3355,
+                1082,
+                1107,
+                1033,
+                551,
+                371,
+                130,
+                19,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 6.3163
+            },
+            "texture": {
+              "gradient_median": 3
+            }
+          },
+          "gray": {
+            "median": 34.0,
+            "std": 28.404,
+            "mad": 11.0,
+            "dark_fraction": 0.7444,
+            "bright_fraction": 0.0
+          },
+          "id": 9,
+          "roi": [
+            0.6,
+            0.58,
+            0.68,
+            0.66
+          ],
+          "rgb": [
+            43,
+            45,
+            29
+          ],
+          "usable_fraction": 0.7313,
+          "dark_fraction": 0.7282,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                926,
+                4443,
+                2894,
+                3579,
+                710,
+                202,
+                35,
+                102,
+                0,
+                21,
+                91,
+                81,
+                20,
+                13,
+                62,
+                65
+              ],
+              "saturation_median": 83.0,
+              "value_median": 89.0
+            },
+            "lab": {
+              "L": 35.294,
+              "a": -1.0,
+              "b": 13.0
+            },
+            "histogram": {
+              "bins": [
+                622,
+                1340,
+                1527,
+                1297,
+                1619,
+                1650,
+                1336,
+                1052,
+                1078,
+                1049,
+                595,
+                72,
+                7,
+                0,
+                0,
+                0
+              ],
+              "entropy": 7.4017
+            },
+            "texture": {
+              "gradient_median": 7.0
+            }
+          },
+          "gray": {
+            "median": 82.0,
+            "std": 45.29,
+            "mad": 37.0,
+            "dark_fraction": 0.3387,
+            "bright_fraction": 0.0
+          },
+          "id": 10,
+          "roi": [
+            0.6,
+            0.76,
+            0.68,
+            0.84
+          ],
+          "rgb": [
+            95,
+            93,
+            69
+          ],
+          "usable_fraction": 0.8564,
+          "dark_fraction": 0.3041,
+          "bright_fraction": 0.0
+        }
+      ],
+      "fusion": {
+        "eligible_regions": [],
+        "region_count": 0,
+        "uv": null,
+        "correlation": null,
+        "clarity_score": null,
+        "status": "awaiting_roi_validation_and_reference_turbidity"
+      },
+      "quality": "experimental_not_shadow_validated",
+      "method": "multi_roi_fusion_v2"
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-26T18:46:53.214762+07:00",
+      "hash": "eec1da3ba1dd6f830bc09c82586cc66f25bf3a1c99c96888cdf250212c063ce5",
+      "regions": [
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                28,
+                4871,
+                4991,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 74.0,
+              "value_median": 120.0
+            },
+            "lab": {
+              "L": 47.843,
+              "a": 0.0,
+              "b": 17.0
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                0,
+                0,
+                27,
+                401,
+                4125,
+                5029,
+                277,
+                17,
+                11,
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 4.6642
+            },
+            "texture": {
+              "gradient_median": 0
+            }
+          },
+          "gray": {
+            "median": 113.0,
+            "std": 9.138,
+            "mad": 5.0,
+            "dark_fraction": 0.0,
+            "bright_fraction": 0.0
+          },
+          "id": 1,
+          "roi": [
+            0.35,
+            0.55,
+            0.41,
+            0.63
+          ],
+          "rgb": [
+            120,
+            113,
+            85
+          ],
+          "usable_fraction": 1.0,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                118,
+                4757,
+                5096,
+                30,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                2
+              ],
+              "saturation_median": 115,
+              "value_median": 175
+            },
+            "lab": {
+              "L": 65.098,
+              "a": 1,
+              "b": 33
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                23,
+                646,
+                1746,
+                3593,
+                3136,
+                378,
+                144,
+                52,
+                63,
+                223
+              ],
+              "entropy": 5.9626
+            },
+            "texture": {
+              "gradient_median": 1.0
+            }
+          },
+          "gray": {
+            "median": 155,
+            "std": 22.453,
+            "mad": 11,
+            "dark_fraction": 0.0,
+            "bright_fraction": 0.0254
+          },
+          "id": 2,
+          "roi": [
+            0.43,
+            0.54,
+            0.49,
+            0.62
+          ],
+          "rgb": [
+            175,
+            155,
+            96
+          ],
+          "usable_fraction": 0.9746,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.0254
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                231,
+                3740,
+                946,
+                4898,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                49,
+                26
+              ],
+              "saturation_median": 43.0,
+              "value_median": 81.0
+            },
+            "lab": {
+              "L": 33.333,
+              "a": -2.0,
+              "b": 6.0
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                2,
+                508,
+                5185,
+                3309,
+                848,
+                38,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 5.1598
+            },
+            "texture": {
+              "gradient_median": 1
+            }
+          },
+          "gray": {
+            "median": 78.0,
+            "std": 10.863,
+            "mad": 6.0,
+            "dark_fraction": 0.0147,
+            "bright_fraction": 0.0
+          },
+          "id": 3,
+          "roi": [
+            0.35,
+            0.66,
+            0.41,
+            0.74
+          ],
+          "rgb": [
+            80,
+            78,
+            66
+          ],
+          "usable_fraction": 1.0,
+          "dark_fraction": 0.0066,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                960,
+                6574,
+                1538,
+                101,
+                3,
+                1,
+                1,
+                29,
+                10,
+                16,
+                24,
+                16,
+                13,
+                158,
+                345,
+                101
+              ],
+              "saturation_median": 85.0,
+              "value_median": 148.0
+            },
+            "lab": {
+              "L": 56.078,
+              "a": 2.0,
+              "b": 18.0
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                0,
+                0,
+                11,
+                147,
+                1072,
+                2451,
+                2975,
+                794,
+                375,
+                198,
+                130,
+                84,
+                113,
+                1540
+              ],
+              "entropy": 6.3194
+            },
+            "texture": {
+              "gradient_median": 2
+            }
+          },
+          "gray": {
+            "median": 133.0,
+            "std": 48.803,
+            "mad": 15.0,
+            "dark_fraction": 0.0,
+            "bright_fraction": 0.1598
+          },
+          "id": 4,
+          "roi": [
+            0.44,
+            0.66,
+            0.5,
+            0.74
+          ],
+          "rgb": [
+            145,
+            129,
+            92
+          ],
+          "usable_fraction": 0.8445,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.1555
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                5072,
+                4933,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 102,
+              "value_median": 76
+            },
+            "lab": {
+              "L": 30.196,
+              "a": 0,
+              "b": 18
+            },
+            "histogram": {
+              "bins": [
+                0,
+                3,
+                154,
+                3436,
+                4142,
+                2098,
+                160,
+                12,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 5.2636
+            },
+            "texture": {
+              "gradient_median": 1.0
+            }
+          },
+          "gray": {
+            "median": 69,
+            "std": 12.124,
+            "mad": 9,
+            "dark_fraction": 0.2487,
+            "bright_fraction": 0.0
+          },
+          "id": 5,
+          "roi": [
+            0.54,
+            0.84,
+            0.6,
+            0.92
+          ],
+          "rgb": [
+            76,
+            71,
+            45
+          ],
+          "usable_fraction": 0.9991,
+          "dark_fraction": 0.052,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                4507,
+                5498,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 119,
+              "value_median": 93
+            },
+            "lab": {
+              "L": 35.686,
+              "a": 0,
+              "b": 24
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                1,
+                59,
+                3603,
+                6251,
+                58,
+                5,
+                10,
+                6,
+                4,
+                2,
+                0,
+                1,
+                4,
+                1
+              ],
+              "entropy": 3.7697
+            },
+            "texture": {
+              "gradient_median": 0.0
+            }
+          },
+          "gray": {
+            "median": 83,
+            "std": 8.619,
+            "mad": 5,
+            "dark_fraction": 0.001,
+            "bright_fraction": 0.0003
+          },
+          "id": 6,
+          "roi": [
+            0.63,
+            0.83,
+            0.69,
+            0.91
+          ],
+          "rgb": [
+            93,
+            82,
+            48
+          ],
+          "usable_fraction": 0.9982,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.0003
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                2604,
+                7401,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 123,
+              "value_median": 93
+            },
+            "lab": {
+              "L": 36.471,
+              "a": -2,
+              "b": 24
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                0,
+                2,
+                2195,
+                7601,
+                207,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 3.6618
+            },
+            "texture": {
+              "gradient_median": 0.0
+            }
+          },
+          "gray": {
+            "median": 83,
+            "std": 5.142,
+            "mad": 5,
+            "dark_fraction": 0.0002,
+            "bright_fraction": 0.0
+          },
+          "id": 7,
+          "roi": [
+            0.71,
+            0.83,
+            0.77,
+            0.91
+          ],
+          "rgb": [
+            93,
+            87,
+            50
+          ],
+          "usable_fraction": 1.0,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                0,
+                1433,
+                8457,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 94.0,
+              "value_median": 100.0
+            },
+            "lab": {
+              "L": 40.784,
+              "a": -2.0,
+              "b": 18.0
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                0,
+                0,
+                20,
+                6574,
+                3292,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 3.413
+            },
+            "texture": {
+              "gradient_median": 0
+            }
+          },
+          "gray": {
+            "median": 93.0,
+            "std": 4.783,
+            "mad": 3.0,
+            "dark_fraction": 0.0,
+            "bright_fraction": 0.0
+          },
+          "id": 8,
+          "roi": [
+            0.8,
+            0.67,
+            0.86,
+            0.75
+          ],
+          "rgb": [
+            100,
+            97,
+            61
+          ],
+          "usable_fraction": 1.0,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.0
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                466,
+                4110,
+                1762,
+                1341,
+                43,
+                9,
+                44,
+                289,
+                169,
+                1175,
+                191,
+                317,
+                21,
+                31,
+                28,
+                9
+              ],
+              "saturation_median": 64,
+              "value_median": 103
+            },
+            "lab": {
+              "L": 41.569,
+              "a": 0,
+              "b": 7
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                0,
+                0,
+                881,
+                3835,
+                3503,
+                1197,
+                259,
+                203,
+                126,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 5.7647
+            },
+            "texture": {
+              "gradient_median": 1.0
+            }
+          },
+          "gray": {
+            "median": 97,
+            "std": 17.457,
+            "mad": 11,
+            "dark_fraction": 0.0,
+            "bright_fraction": 0.0
+          },
+          "id": 9,
+          "roi": [
+            0.84,
+            0.53,
+            0.9,
+            0.61
+          ],
+          "rgb": [
+            101,
+            97,
+            76
+          ],
+          "usable_fraction": 0.9996,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.0004
+        },
+        {
+          "features": {
+            "hsv": {
+              "hue_histogram": [
+                1146,
+                3269,
+                691,
+                4097,
+                0,
+                15,
+                37,
+                27,
+                32,
+                139,
+                200,
+                237,
+                0,
+                0,
+                0,
+                0
+              ],
+              "saturation_median": 30.0,
+              "value_median": 105.0
+            },
+            "lab": {
+              "L": 43.922,
+              "a": 0.0,
+              "b": 6.0
+            },
+            "histogram": {
+              "bins": [
+                0,
+                0,
+                0,
+                0,
+                260,
+                2928,
+                4669,
+                1668,
+                297,
+                56,
+                12,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "entropy": 5.375
+            },
+            "texture": {
+              "gradient_median": 1
+            }
+          },
+          "gray": {
+            "median": 103.0,
+            "std": 13.492,
+            "mad": 9.0,
+            "dark_fraction": 0.0,
+            "bright_fraction": 0.0
+          },
+          "id": 10,
+          "roi": [
+            0.9,
+            0.65,
+            0.96,
+            0.73
+          ],
+          "rgb": [
+            104,
+            105,
+            94
+          ],
+          "usable_fraction": 1.0,
+          "dark_fraction": 0.0,
+          "bright_fraction": 0.0
+        }
+      ],
+      "fusion": {
+        "eligible_regions": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "region_count": 9,
+        "uv": null,
+        "correlation": null,
+        "clarity_score": null,
+        "status": "awaiting_roi_validation_and_reference_turbidity",
+        "features": {
+          "rgb": [
+            100,
+            97,
+            66
+          ],
+          "gray_median": 93.0,
+          "contrast": 10.863,
+          "lab": {
+            "L": 40.784,
+            "a": 0,
+            "b": 18
+          },
+          "hsv_saturation": 94.0,
+          "histogram_entropy": 5.1598,
+          "texture_gradient": 1.0
         }
       },
       "quality": "experimental_not_shadow_validated",
