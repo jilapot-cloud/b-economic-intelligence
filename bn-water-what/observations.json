@@ -1243,6 +1243,18 @@
       "time": "2026-12-31T23:08:22.888185+07:00",
       "status": "error",
       "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "station": "TA100220",
+      "time": "2026-12-31T23:29:57.595126+07:00",
+      "status": "error",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "station": "TA100218",
+      "time": "2026-12-31T23:29:57.595126+07:00",
+      "status": "error",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
     }
   ],
   "roi_trials": [
