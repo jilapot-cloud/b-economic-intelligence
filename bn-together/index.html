@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.1</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.2</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
 main,#map{position:absolute;inset:0;overflow:hidden}main{height:100dvh;bottom:auto;--top:max(9px,env(safe-area-inset-top));--bot:max(9px,env(safe-area-inset-bottom))}
 #map{z-index:0;background:#cad9d8}
 .glass,button,input,select{background:var(--base);color:var(--ink);border:0;border-radius:15px;font:inherit}
@@ -45,6 +45,7 @@ small{display:block;font-size:12px;opacity:.85}
 .pendingLight:before{content:'';display:inline-block;width:9px;height:9px;background:#ffbd20;border:1px solid #fff;vertical-align:middle;margin-right:4px;border-radius:50%;animation:signal 1.6s ease-out infinite}
 @keyframes signal{from{box-shadow:0 0 0 0 #ffa400dd}to{box-shadow:0 0 0 6px #ffa40000}}
 @media(prefers-reduced-motion:reduce){.pendingLight:before{animation:none}}
+#map{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.pinDraft{font-size:30px;line-height:34px;text-align:center;filter:drop-shadow(0 2px 3px #2225)}
 </style>
 <main id="screen">
 <div id="map"></div>
@@ -113,11 +114,57 @@ for(const id of ['handle','resize']){
   node.onlostpointercapture=()=>{node.onpointermove=null;S.bnGlass4=JSON.stringify(box)};
  };
 }
+let preview=null;
+const personal=JSON.parse(sessionStorage.getItem('bnPins4')||'[]');
+const allPins=()=>[...(state.pins||[]),...personal];
+function clearPreview(){preview?.remove();preview=null}
+function showPreview(p){
+ clearPreview();
+ if(map)preview=L.marker(pos(p),{interactive:false,keyboard:false,icon:L.divIcon({className:'pinDraft',html:'📍',iconSize:[32,36],iconAnchor:[16,35]})}).addTo(map)
+}
+function longPress(node){
+ let hold,lastTouch=-Infinity;
+ function cancel(){
+  clearTimeout(hold?.timer);
+  if(hold?.ready)clearPreview();
+  hold=null
+ }
+ const blocked=e=>e.target.closest('.leaflet-control,.leaflet-interactive,.leaflet-tooltip,button,a');
+ node.addEventListener('touchstart',e=>{
+  cancel();lastTouch=performance.now();
+  if(e.touches.length!==1||blocked(e))return;
+  const t=e.touches[0],p=map.mouseEventToLatLng(t);
+  hold={x:t.clientX,y:t.clientY,p,timer:setTimeout(()=>{
+   hold.ready=true;follow=false;showPreview(p)
+  },550)};
+ },{capture:true,passive:true});
+ node.addEventListener('touchmove',e=>{
+  if(!hold)return;
+  const t=e.touches[0];
+  if(e.touches.length!==1||Math.hypot(t.clientX-hold.x,t.clientY-hold.y)>9)cancel()
+ },{capture:true,passive:true});
+ node.addEventListener('touchend',e=>{
+  lastTouch=performance.now();
+  if(!hold?.ready||e.touches.length)return cancel();
+  if(e.cancelable)e.preventDefault();
+  const p=hold.p;hold=null;editPin(p)
+ },{capture:true,passive:false});
+ node.addEventListener('touchcancel',cancel,true);
+ document.addEventListener('visibilitychange',cancel);
+ map.on('dragstart zoomstart movestart',cancel);
+ node.addEventListener('contextmenu',e=>{
+  if(blocked(e))return;
+  e.preventDefault();
+  if(!hold&&performance.now()-lastTouch>1000)editPin(map.mouseEventToLatLng(e))
+ })
+}
+
 function openPanel(m,title){
+ clearPreview();picking=false;
  mode=m;$('panel').hidden=false;$('screen').classList.add('open');$('handle').textContent=title;
  $('chat').hidden=m!=='chat';$('body').hidden=m==='chat';$('body').replaceChildren();fit()
 }
-function fold(){mode='';$('panel').hidden=true;$('screen').classList.remove('open');fit()}
+function fold(){clearPreview();mode='';$('panel').hidden=true;$('screen').classList.remove('open');fit()}
 $('fold').onclick=fold;
 window.onresize=fit;visualViewport?.addEventListener('resize',fit);visualViewport?.addEventListener('scroll',fit);
 document.body.classList.toggle('dark',S.bnDark==='1');
@@ -241,7 +288,7 @@ function draw(){
  if(!layer)return;
  layer.clearLayers();
  const all=points(), used={};
- for(const p of [...all,...state.pins||[]]){
+ for(const p of [...all,...allPins()]){
   const person=!!p.time, c=person?color(p):/^#[0-9a-f]{6}$/i.test(p.color)?p.color:'#b94309';
   const stale=person&&age(p)>=60000;
   if(person&&!trackingHidden.has(p.id)){
@@ -267,10 +314,10 @@ function fitAll(){
  follow=false;map?.fitBounds(all.map(pos),{maxZoom:17,paddingTopLeft:[56,140],paddingBottomRight:[94,108]})
 }
 try{
- map=L.map('map',{zoomControl:false}).setView([13.75,100.5],11);
+ map=L.map('map',{zoomControl:false,tapHold:false}).setView([13.75,100.5],11);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  layer=L.layerGroup().addTo(map);map.on('dragstart',()=>follow=false);
- map.on('contextmenu',e=>editPin(e.latlng));map.on('click',e=>{if(picking){picking=false;editPin(e.latlng)}});
+ longPress($('map'));map.on('click',e=>{if(picking){picking=false;editPin(e.latlng)}});
 }catch{tell('แผนที่โหลดไม่ได้ · ยังดูพิกัดในห้องได้')}
 function stopWatch(){if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}
 function startGPS(){
@@ -392,7 +439,7 @@ function radar(){
  for(const p of all)btn((p===a?'● ':'')+p.name,()=>{radarID=p.id;radar()},group);
  el('small','วัดจาก '+a.name+' · '+stamp(a));
  const rad=Math.PI/180;
- for(const p of [...all,...state.pins||[]].filter(p=>p!==a).sort((u,v)=>dist(pos(a),pos(u))-dist(pos(a),pos(v)))){
+ for(const p of [...all,...allPins()].filter(p=>p!==a).sort((u,v)=>dist(pos(a),pos(u))-dist(pos(a),pos(v)))){
   const d=dist(pos(a),pos(p)),x=a.lat*rad,y=p.lat*rad,l=(p.lng-a.lng)*rad;
   const angle=Math.atan2(Math.sin(l)*Math.cos(y),Math.cos(x)*Math.sin(y)-Math.sin(x)*Math.cos(y)*Math.cos(l))/rad;
   const direction=['เหนือ','ตอ.เฉียงเหนือ','ตะวันออก','ตอ.เฉียงใต้','ใต้','ตต.เฉียงใต้','ตะวันตก','ตต.เฉียงเหนือ'][(Math.round(angle/45)+8)%8];
@@ -406,8 +453,8 @@ function details(p){
  openPanel('detail',p.name);
  el('div',coords(p));el('small',p.time?stamp(p)+(p.accuracy?' ±'+Math.round(p.accuracy)+' ม.':''):[p.state,p.note].filter(Boolean).join(' · '));
  btn('ดูบนแผนที่',()=>focusPoint(p));
- if(!p.time&&p.by&&(host()||p.by===state.self))btn('แก้ไขหมุด',()=>editPin(p));
- if(!p.by)btn('ปักหมุดที่นี่',()=>editPin({lat:p.lat,lng:p.lng,name:p.name}));
+ if(p.local||!p.time&&p.by&&(host()||p.by===state.self))btn('แก้ไขหมุด',()=>editPin(p));
+ if(!p.by&&!p.local)btn('ปักหมุดที่นี่',()=>editPin({lat:p.lat,lng:p.lng,name:p.name}));
  if(stops.length<3)btn('เพิ่มทางผ่าน ลำดับ '+(stops.length+1),()=>{stops.push(coords(p));tell('เพิ่มแล้ว');fold()});
  if(stops.length)btn('ล้างทางผ่าน '+stops.length+' จุด',()=>{stops=[];details(p)});
  el('small','เปิดพิกัดนี้ใน Google Maps · ใช้เส้นทางที่รองรับในพื้นที่');
@@ -418,24 +465,31 @@ function details(p){
  },group)
 }
 function pins(){
- openPanel('pins','หมุดร่วม · '+(state.pins?.length||0));
+ openPanel('pins','หมุด · '+allPins().length);el('small','แตะแผนที่ค้างครึ่งวินาทีแล้วปล่อยเพื่อปักหมุด');
  btn('＋ เลือกจุดบนแผนที่',()=>{fold();picking=true;tell('แตะตำแหน่งที่ต้องการ')});
  if(fix)btn('ปักที่พิกัดของฉัน',()=>editPin(fix));
  btn('ค้นหาสถานที่',searchPanel);
- for(const p of state.pins||[])btn(p.icon+' '+p.name+' · '+p.state,()=>details(p))
+ for(const p of allPins())btn((p.local?'ส่วนตัว · ':'')+p.icon+' '+p.name+' · '+p.state,()=>details(p))
 }
 $('pins').onclick=$('meet').onclick=pins;
 function editPin(p){
  picking=false;
- if(!active()||!v4)return tell('หมุดร่วมต้องเข้าห้องและใช้หลังบ้าน 0.4');
- openPanel('edit','ปักหมุดร่วม');
+ const local=p.local||!active()||!v4;
+ follow=false;openPanel('edit',local?'หมุดส่วนตัว':'ปักหมุดร่วม');showPreview(p);
+ el('small',coords(p)+(local?' · เฉพาะแท็บนี้ ยังไม่แชร์เข้าห้อง':' · สมาชิกจะเห็นเมื่อบันทึก'));
  const name=field('ชื่อหมุด',p.name),icons=field('สัญลักษณ์ เช่น 🚩',p.icon||'📍',6),shade=field('สี',p.color||'#ce4709');shade.type='color';
  const note=field('รายละเอียด',p.note,140),status=select(['นัดพบ','เฝ้าระวัง','ผ่านแล้ว','รอตรวจ','เสร็จแล้ว','อื่น ๆ'],p.state);
  function save(remove){
   if(!remove&&!name.value.trim())return tell('ตั้งชื่อหมุดก่อน');
+  if(local){
+   const pin={local:true,id:p.local?p.id:uid(),lat:p.lat,lng:p.lng,name:name.value.trim(),icon:icons.value,color:shade.value,note:note.value,state:status.value};
+   const i=personal.findIndex(v=>v.id===pin.id);
+   if(remove&&i>=0)personal.splice(i,1);else if(!remove)personal[i<0?personal.length:i]=pin;
+   sessionStorage.setItem('bnPins4',JSON.stringify(personal));fold();draw();tell(remove?'ลบแล้ว':'เก็บหมุดในแท็บนี้แล้ว');return
+  }
   job(async()=>{await sync({pin:{lat:p.lat,lng:p.lng,id:p.by?p.id:undefined,remove,name:name.value,icon:icons.value,color:shade.value,note:note.value,state:status.value}});fold();tell(remove?'ลบแล้ว':'แชร์หมุดแล้ว')})
  }
- btn('บันทึกหมุด',()=>save(false)).className='hot';if(p.by)btn('ลบหมุด',()=>confirm('ลบหมุดนี้?')&&save(true))
+ btn(local?'เก็บในแท็บนี้':'แชร์หมุดเข้าห้อง',()=>save(false)).className='hot';if(p.by||p.local)btn('ลบหมุด',()=>confirm('ลบหมุดนี้?')&&save(true))
 }
 const placeCache=new Map();let searched=0;
 function normalize(s){
