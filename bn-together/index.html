@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.5</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.8</title><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
 main,#map{position:absolute;inset:0;overflow:hidden}main{height:100dvh;bottom:auto;--top:max(9px,env(safe-area-inset-top));--bot:max(9px,env(safe-area-inset-bottom))}
 #map{z-index:0;background:#cad9d8}
 .glass,button,input,select{background:var(--base);color:var(--ink);border:0;border-radius:15px;font:inherit}
@@ -69,6 +69,8 @@ main.open #routeBar,main.open #ranges{display:none}
 #body .pinSave{text-align:center;position:sticky;bottom:0;min-height:44px}
 #body summary{cursor:pointer;padding:8px 0;font-size:14px}
 #body details>*{margin-bottom:6px}
+#panel.rooms{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(390px,94%)!important;height:min(510px,86%)!important;border-radius:24px;background:color-mix(in srgb,var(--base) 70%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:14px}
+.rooms #resize{display:none}.rooms #handle{pointer-events:none}#body #strip{display:grid;grid-template-columns:minmax(0,1fr);padding:5px}#strip button{text-align:left;overflow-wrap:anywhere}#strip small{margin-top:4px}
 </style>
 <main id="screen">
 <div id="map"></div>
@@ -86,17 +88,18 @@ main.open #routeBar,main.open #ranges{display:none}
 </section>
 <div class="glass" id="notice" role="status" hidden></div>
 </main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<button class="glass" id="mapRetry" hidden style="left:10px;top:100px;z-index:4">ลองโหลดแผนที่อีกครั้ง</button>
 <script>
 
 const serverURL='https://script.google.com/macros/s/AKfycbzO_naU3rdkfu3xe3graPcSERGQZRZGUZloKf7_tvPouhyUDDfnKTxInyw-lzFPWR-2Lw/exec';function dist(a,b){let r=Math.PI/180,x=(b[0]-a[0])*r,y=(b[1]-a[1])*r,h=Math.sin(x/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,h)))}
 'use strict';
 const $=id=>document.getElementById(id), S=localStorage, key='bnTogether4', uid=()=>crypto.randomUUID();
-const read=()=>JSON.parse(S.getItem(key)||'null');
-let q=read(), v4=false, directory=[], state={}, mode='', busy=false, polling=false, next=0, lastBeat=0, toastTimer, connection='กำลังเชื่อมต่อ', waiting=[], sendingTo=null, gpsWatch=null, fix=null, centered=false, follow=false, picking=false, unread=0, lastChat='', stops=[], map, layer, radarID, trackingHidden=new Set();
+function saved(raw,fallback){try{return JSON.parse(raw)||fallback}catch{return fallback}}
+const read=()=>{const r=saved(S.getItem(key),null);return r?.roomId?r:null};
+let roomStatus='กำลังโหลดห้อง…',q=read(), v4=false, directory=[], state={}, mode='', busy=false, polling=false, next=0, lastBeat=0, toastTimer, connection='กำลังเชื่อมต่อ', waiting=[], sendingTo=null, gpsWatch=null, fix=null, centered=false, follow=false, picking=false, unread=0, lastChat='', stops=[], map, layer, radarID, trackingHidden=new Set();
 const device=S.bnDevice4||(S.bnDevice4=uid());
 if(!q){
- const old=JSON.parse(sessionStorage.getItem('bnTogetherSessionV1')||'{}'), prev=old.centralRoom||old.approvedRoom||old.joinRequest;
+ const old=saved(sessionStorage.getItem('bnTogetherSessionV1'),{}), prev=old.centralRoom||old.approvedRoom||old.joinRequest;
  if(prev){q={...prev,pending:!!old.joinRequest,host:!!old.centralRoom};S.setItem(key,JSON.stringify(q))}
 }
 sessionStorage.removeItem('bnTogetherSessionV1');
@@ -118,7 +121,7 @@ function header(){
  $('room').classList.toggle('pendingLight',!!count);
  $('manage').setAttribute('aria-label',count?'มี '+count+' คนขอเข้าห้อง แตะเพื่อเลือกเลข':'ห้อง');
 }
-let box=JSON.parse(S.bnGlass4||'{}');
+let box=saved(S.bnGlass4,{});
 function fit(){
  const vv=window.visualViewport,w=vv?.width||innerWidth,h=vv?.height||innerHeight,small=h<=535;
  Object.assign($('screen').style,{height:h+'px',width:w+'px',top:(vv?.offsetTop||0)+'px',left:(vv?.offsetLeft||0)+'px'});
@@ -141,7 +144,7 @@ for(const id of ['handle','resize']){
  };
 }
 let preview=null;
-const personal=JSON.parse(sessionStorage.getItem('bnPins4')||'[]');
+const personal=[saved(sessionStorage.getItem('bnPins4'),[])].filter(Array.isArray)[0]||[];
 const allPins=()=>[...(state.pins||[]),...personal];
 function clearPreview(){preview?.remove();preview=null}
 function showPreview(p){
@@ -187,7 +190,7 @@ function longPress(node){
 
 function openPanel(m,title){
  clearPreview();picking=false;
- mode=m;$('panel').hidden=false;$('screen').classList.add('open');$('handle').textContent=title;
+ mode=m;$('panel').classList.toggle('rooms',m==='room');$('panel').hidden=false;$('screen').classList.add('open');$('handle').textContent=title;
  $('chat').hidden=m!=='chat';$('body').hidden=m==='chat';$('body').replaceChildren();$('body').scrollTop=0;fit()
 }
 function fold(){clearPreview();mode='';$('panel').hidden=true;$('screen').classList.remove('open');fit()}
@@ -198,7 +201,7 @@ $('theme').onclick=()=>S.bnDark=document.body.classList.toggle('dark')?'1':'0';
 async function api(action,extra={}){
  const data={action,device,nickname:S.bnName4,roomId:q?.roomId,memberId:q?.memberId||q?.ownerId,ownerId:q?.ownerId||(host()?q?.memberId:undefined),...extra};
  const get=action==='rooms';
- const res=await fetch(serverURL+(get?'?action=rooms':''),{cache:'no-store',signal:AbortSignal.timeout(20000),...get?{}:{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)}});
+ const res=await fetch(serverURL+(get?'?action=rooms':''),{cache:'no-store',signal:AbortSignal.timeout(get?10000:20000),...get?{}:{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)}});
  const j=await res.json();v4=j.version===4;
  if(!['OK','APPROVED','REJECTED','PENDING','EXPIRED','IN_ROOM'].includes(j.status))throw Error(j.status||'ERROR');
  return j
@@ -241,10 +244,10 @@ function lobby(){
  const nick=field('ชื่อของคุณ',S.bnName4||'',24),name=field('ตั้งชื่อห้องใหม่','',32);
  nick.oninput=()=>S.bnName4=nick.value.trim();
  const create=btn('＋ สร้างห้อง',()=>enter(null,name.value.trim()));create.className='hot';create.id='create';create.disabled=!!sendingTo;
- el('small','แตะชื่อห้องเพื่อขอเข้า · เลื่อนแนวนอน');
+ el('small','แตะชื่อห้องเพื่อขอเข้า');
  const feedback=el('div',sendingTo?'กำลังส่งคำขอเข้า '+sendingTo.name+'…':'');feedback.id='joining';feedback.setAttribute('role','status');
  const strip=row();strip.id='strip';roomsUI();
- btn('↻ โหลดห้องใหม่',()=>{next=0;tell('กำลังโหลด…')})
+ btn('↻ โหลดห้องใหม่',()=>{next=0;roomStatus='กำลังโหลดห้อง…';roomsUI();tell(roomStatus);tick()})
 }
 function roomsUI(){
  if(!$('strip'))return;
@@ -252,9 +255,10 @@ function roomsUI(){
  const invite=new URLSearchParams(location.search).get('room');
  for(const r of directory.slice().sort((a,b)=>Number(b.roomId===invite)-Number(a.roomId===invite))){
   const b=btn((r.roomId===invite?'✉ ':'')+(r.online?'🟢 '+r.online+' · ':'')+r.name+(r.accepting===false?' · รอเจ้าของ':''),()=>enter(r),s);b.disabled=r.accepting===false||!!sendingTo;
+  if(Array.isArray(r.onlineMembers))el('small',r.onlineMembers.map(m=>(m.isOwner?'♛ ':'● ')+m.name).join(' · '),b);
   if(sendingTo?.roomId===r.roomId){b.textContent='กำลังส่ง…';b.classList.add('hot');b.setAttribute('aria-busy','true')}
  }
- if(!directory.length)s.textContent='ยังไม่มีห้องออนไลน์';s.scrollLeft=x
+ if(!directory.length)s.textContent=roomStatus||'ยังไม่มีห้องออนไลน์';s.scrollLeft=x
 }
 async function enter(room,name){
  if(busy||sendingTo)return;
@@ -341,19 +345,43 @@ function fitAll(){
  const all=points();if(!all.length)return tell('ยังไม่มีคนแชร์ GPS');
  follow=false;map?.fitBounds(all.map(pos),{maxZoom:17,paddingTopLeft:[56,140],paddingBottomRight:[94,108]})
 }
-try{
+let mapAttempt=0;
+function loadMap(){
+ if(map)return;
+ const id=++mapAttempt, retry=$('mapRetry');
+ retry.hidden=true;
+ const css=document.createElement('link'),js=document.createElement('script');
+ const root='https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
+ css.rel='stylesheet';css.href=root+'css';js.src=root+'js';
+ let ready=0;
+ function failed(){if(id!==mapAttempt||map)return;retry.hidden=false;tell('แผนที่โหลดช้า · ใช้ห้องและแชตได้')}
+ const timer=setTimeout(failed,8000);
+ css.onerror=js.onerror=failed;
+ css.onload=js.onload=()=>{
+ if(id!==mapAttempt||++ready!==2||map)return;
+ clearTimeout(timer);retry.hidden=true;
+ try{
  map=L.map('map',{zoomControl:false,tapHold:false}).setView([13.75,100.5],11);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'<a href="https://routing.openstreetmap.de/about.html">OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap">แก้แผนที่</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  layer=L.layerGroup().addTo(map);map.on('dragstart',()=>follow=false);
  longPress($('map'));map.on('click',e=>{if(picking){picking=false;editPin(e.latlng)}});
-}catch{tell('แผนที่โหลดไม่ได้ · ยังดูพิกัดในห้องได้')}
+map?.on('move zoom resize',scheduleScan);
+map?.on('dragstart dragend zoomstart zoomend',pauseRadar);
+map?.on('resize',()=>autoRadar(true));
+
+ fit();draw()
+ }catch{map?.remove();map=layer=null;failed()}
+ };
+ document.head.append(css,js)
+}
+$('mapRetry').onclick=loadMap;
 function stopWatch(){if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}
 function startGPS(){
  stopWatch();if(!gpsOn())return;
  if(!navigator.geolocation)return tell('เครื่องนี้ไม่รองรับ GPS');
  gpsWatch=navigator.geolocation.watchPosition(({coords:c,timestamp})=>{
   if(!gpsOn())return;
-  if(!fix)next=0;
+  if(!fix||age(fix)>=60000)next=0;
   fix={lat:c.latitude,lng:c.longitude,accuracy:c.accuracy,time:timestamp,speed:c.speed>=0&&c.speed!=null?3.6*c.speed:null};
   draw();roster();if(follow&&!scanning)map?.panTo(pos(fix));header()
  },e=>{tell(e.code===1?'กรุณาอนุญาตตำแหน่งในเบราว์เซอร์':'ยังหาตำแหน่งไม่ได้');if(e.code===1)disableGPS()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})
@@ -366,7 +394,7 @@ function disableGPS(){
 }
 $('gps').onclick=()=>{
  if(gpsOn())return disableGPS();
- if(active()&&!confirm('แชร์พิกัดกับสมาชิกห้องนี้และกลับมาแชร์เมื่อเปิดเว็บอีกครั้ง? เก็บตำแหน่งล่าสุดเมื่อขาดการเชื่อมต่อสูงสุด 5 ชม.'))return;
+ if(active()&&!confirm('แชร์พิกัดกับสมาชิกห้องนี้และกลับมาแชร์เมื่อเปิดเว็บอีกครั้ง? เก็บตำแหน่งล่าสุดเมื่อขาดการเชื่อมต่อสูงสุด 15 นาทีตามการตั้งค่าใหม่'))return;
  S.bnGPS4=active()?q.roomId:'local';delete S.bnClear4;resetGPS=false;follow=true;startGPS();header()
 };
 $('locme').onclick=()=>{const p=fix||points().find(g=>g.id===state.self);if(!p)return tell('เปิด GPS แล้วรอพิกัด');focusPoint(p);follow=true};
@@ -415,7 +443,7 @@ function requests(j){
  const before=waiting.map(r=>r.requestId);
  waiting=Array.isArray(j.requests)?j.requests:[];
  const fresh=waiting.some(r=>!before.includes(r.requestId));
- if(fresh)tell('มีคนขอเข้า '+waiting.length+' คน · แตะรับคน');
+ if(fresh){tell('มีคนขอเข้า '+waiting.length+' คน · แตะรับคน');if(!mode&&!busy)lobby()}
  if(mode==='room'&&(fresh||before.length!==waiting.length))lobby();
  header()
 }
@@ -438,7 +466,7 @@ async function tick(){
  try{
   if(!q){
    const j=await api('rooms');if(q||busy)return;
-   directory=j.rooms||[];connection=directory.length+' ห้อง'+(v4?'ออนไลน์':' · หลังบ้านเดิม');roomsUI()
+   roomStatus='';directory=j.rooms||[];connection=directory.length+' ห้อง'+(v4?'ออนไลน์':' · หลังบ้านเดิม');roomsUI()
   }else if(q.pending){
    const j=await api('joinStatus',{requestId:q.requestId});if(q!==cur||busy)return;
    if(j.status==='APPROVED'){change({...q,pending:false});tell('เข้าห้องแล้ว · กดแชร์ GPS')}
@@ -452,8 +480,8 @@ async function tick(){
   }
  }catch(e){
   if(cur!==q)return;
-  connection=error(e);
-  if(['ROOM_NOT_FOUND','EXPIRED','NOT_FOUND','REJECTED'].includes(e.message)){change(null);lobby()}
+  connection=error(e);if(!q){directory=[];roomStatus=connection;roomsUI()}
+  if(['ROOM_NOT_FOUND','ROOM_EXPIRED','EXPIRED','NOT_FOUND','REJECTED'].includes(e.message)){change(null);lobby()}
   else next=Date.now()+7000
  }finally{polling=false;header()}
 }
@@ -576,9 +604,6 @@ function toggleScan(on){
 }
 $('locfriend').onclick=()=>toggleScan(!scanning);
 $('ranges').onclick=radar;
-map?.on('move zoom resize',scheduleScan);
-map?.on('dragstart dragend zoomstart zoomend',pauseRadar);
-map?.on('resize',()=>autoRadar(true));
 function endRoute(){
  routeAbort?.abort();routeAbort=null;routeLayer?.remove();routeLayer=null;routePlan=null;$('routeBar').hidden=true;scheduleScan()
 }
@@ -747,6 +772,6 @@ function searchPanel(){
  }
 }
 $('searchToggle').onclick=searchPanel;
-header();fit();if(!active())lobby();tick();
+header();fit();if(!active())lobby();loadMap();resume();
 
 </script>
