@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.9</title><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.10</title><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
 main,#map{position:absolute;inset:0;overflow:hidden}main{height:100dvh;bottom:auto;--top:max(9px,env(safe-area-inset-top));--bot:max(9px,env(safe-area-inset-bottom))}
 #map{z-index:0;background:#cad9d8}
 .glass,button,input,select{background:var(--base);color:var(--ink);border:0;border-radius:15px;font:inherit}
@@ -78,7 +78,7 @@ main.open #routeBar,main.open #ranges{display:none}
 <button hidden id="ranges" class="glass" aria-label="เลือกระยะและศูนย์กลางเรดาร์"></button>
 <div hidden id="routeBar" class="glass row"><button id="routeInfo" aria-label="คำนวณเส้นทางใหม่"></button><button id="endRoute" aria-label="ปิดเส้นทาง">×</button></div>
 <header class="glass"><div class="row"><b><em>BN</em> Together.</b><button id="room">เลือกห้อง</button><button id="theme" aria-label="สลับธีม">◐</button></div><div id="net" role="status">กำลังเชื่อมต่อ…</div></header>
-<nav class="glass" id="rail"><button id="locme" style="padding:8px;font-size:13px" aria-label="กลับตำแหน่งฉัน" title="ฉัน"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2'/><path d='M12 2v3m0 14v3M2 12h3m14 0h3'/></svg><span>ฉัน</span></button><button id="locfriend" style="padding:8px;font-size:13px" aria-label="เปิดหรือปิดเรดาร์" title="เรดาร์"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='7' r='3'/><path d='M5 21v-3a7 7 0 0 1 14 0v3'/></svg><span>เรดาร์</span></button><button id="locboth" style="padding:8px;font-size:13px" aria-label="แสดงทุกคน" title="ทุกคน"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6'/></svg><span>ทุกคน</span></button><button id="searchToggle" aria-label="ค้นหาสถานที่"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='10' cy='10' r='6'/><path d='m15 15 6 6'/></svg><span>ค้นหา</span></button><button id="gpsInfo" aria-label="ทริป GPS"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><path d='M12 11v6m0-10v1'/></svg><span>ทริป</span></button><button id="meet" title="ปักหมุด" aria-label="ปักหมุด"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z'/><circle cx='12' cy='10' r='2'/></svg><span>หมุด</span></button></nav>
+<nav class="glass" id="rail"><button id="locme" style="padding:8px;font-size:13px" aria-label="กลับตำแหน่งฉัน" title="ฉัน"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2'/><path d='M12 2v3m0 14v3M2 12h3m14 0h3'/></svg><span>ฉัน</span></button><button id="locfriend" style="padding:8px;font-size:13px" aria-label="เปิดหรือปิดเรดาร์" title="เรดาร์"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='7' r='3'/><path d='M5 21v-3a7 7 0 0 1 14 0v3'/></svg><span>เรดาร์</span></button><button id="findPeople" style="padding:8px;font-size:13px" aria-label="ค้นหาคนและหมุด"><span>⌕ คน/หมุด</span></button><button id="locboth" style="padding:8px;font-size:13px" aria-label="แสดงทุกคน" title="ทุกคน"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6'/></svg><span>ทุกคน</span></button><button id="searchToggle" aria-label="ค้นหาสถานที่"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='10' cy='10' r='6'/><path d='m15 15 6 6'/></svg><span>ค้นหา</span></button><button id="gpsInfo" aria-label="ทริป GPS"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><path d='M12 11v6m0-10v1'/></svg><span>ทริป</span></button><button id="meet" title="ปักหมุด" aria-label="ปักหมุด"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z'/><circle cx='12' cy='10' r='2'/></svg><span>หมุด</span></button></nav>
 <footer class="glass row"><button id="gps" class="hot">เปิด GPS</button><button id="talk">แชต</button><button id="pins">หมุด</button><button id="manage" aria-live="polite">ห้อง</button></footer>
 <section class="glass" id="panel" hidden>
 <div class="row"><b id="handle"></b><button id="resize" aria-label="ลากปรับขนาด">↔</button><button id="fold" aria-label="ย่อ">−</button></div>
@@ -717,6 +717,43 @@ function details(p){
  const go=btn('➤ เริ่มนำทาง',()=>routeTo(p,...chosen));go.className='hot';go.style.cssText='width:100%;background:#1763d6;color:white;margin-top:8px';
  if(!fix||age(fix)>=60000)el('small','ยังไม่มีพิกัดต้นทาง · เปิด GPS และอนุญาตตำแหน่งก่อน')
 }
+function findPeople(){
+ openPanel('findPeople','ค้นหาคนและหมุด');
+ const input=field('พิมพ์ชื่อคนหรือหมุด','',100);
+ btn('แสดงทุกคนและทุกหมุด',()=>{
+  const all=[...points(),...allPins()];if(!all.length)return tell('ยังไม่มีพิกัดหรือหมุด');
+  if(!map)return tell('รอแผนที่โหลด');
+  fold();pauseRadar();follow=false;map.fitBounds(all.map(pos),{maxZoom:17,padding:[65,100]})
+ });
+ const out=el('div','');
+ function render(){
+  out.replaceChildren();
+  const term=input.value.trim().toLowerCase(), gps=points();
+  const matches=p=>String(p.name||'').toLowerCase().includes(term);
+  function item(p,label,meta){
+   const b=btn(label,()=>{if(!p)return tell('สมาชิกยังไม่ได้แชร์พิกัด');focusPoint(p);details(p)},out);
+   b.style.cssText='display:block;width:100%;text-align:left;margin-bottom:8px';
+   el('small',meta,b)
+  }
+  function range(p){
+   if(!fix||!gpsOn()||age(fix)>=60000||!map)return '';
+   const d=map.distance(pos(fix),pos(p));return ' · ห่าง '+(d<1000?Math.round(d)+' ม.':(d/1000).toFixed(1)+' กม.')
+  }
+  el('small','สมาชิกในห้อง',out);
+  const members=state.members?.length?state.members:gps;
+  for(const m of members.filter(matches)){
+   const p=gps.find(g=>g.id===m.id);
+   item(p,'👤 '+m.name,p?stamp(p)+range(p):'ยังไม่มีพิกัดที่แชร์')
+  }
+  if(!members.filter(matches).length)el('small','ไม่พบสมาชิก',out);
+  el('small','หมุดที่บันทึก',out);
+  const pins=allPins().filter(matches);
+  for(const p of pins)item(p,(p.icon||'📍')+' '+p.name,(p.state||'หมุด')+range(p));
+  if(!pins.length)el('small','ไม่พบหมุด',out)
+ }
+ input.oninput=render;render()
+}
+$('findPeople').onclick=findPeople;
 function pins(){
  openPanel('pins','หมุด · '+allPins().length);el('small','แตะแผนที่ค้างครึ่งวินาทีแล้วปล่อยเพื่อปักหมุด');
  btn('＋ เลือกจุดบนแผนที่',()=>{fold();picking=true;tell('แตะตำแหน่งที่ต้องการ')});
