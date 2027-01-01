@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.8</title><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4.9</title><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
 main,#map{position:absolute;inset:0;overflow:hidden}main{height:100dvh;bottom:auto;--top:max(9px,env(safe-area-inset-top));--bot:max(9px,env(safe-area-inset-bottom))}
 #map{z-index:0;background:#cad9d8}
 .glass,button,input,select{background:var(--base);color:var(--ink);border:0;border-radius:15px;font:inherit}
@@ -302,8 +302,8 @@ const color=p=>colors[(state.members||points()).findIndex(m=>m.id===p.id)%colors
 function roster(){
  const out=$('members');if(!out)return;
  out.replaceChildren();
- const list=state.members||points();
- if(!list.length)el('small','รอพิกัด · ให้แต่ละคนกดแชร์ GPS',out);
+ const list=state.members?.length?state.members:points();
+ if(!list.length)el('small','รอพิกัด · ให้แต่ละคนเปิดแชร์ GPS ในห้องเดียวกัน',out);
  for(const m of list){
   const p=points().find(g=>g.id===m.id);
   const b=btn((m.online===false?'⚪ ':m.online?'🟢 ':'')+m.name+(m.owner?' ♛':'')+(m.id===state.self?' · ฉัน':''),()=>p?focusPoint(p):tell('ยังไม่มีพิกัดที่แชร์'),out);
@@ -375,16 +375,29 @@ map?.on('resize',()=>autoRadar(true));
  document.head.append(css,js)
 }
 $('mapRetry').onclick=loadMap;
-function stopWatch(){if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}
+let gpsRetry, gpsGeneration=0;
+function stopWatch(){gpsGeneration++;clearTimeout(gpsRetry);if(gpsWatch!==null)navigator.geolocation?.clearWatch(gpsWatch);gpsWatch=null}
 function startGPS(){
  stopWatch();if(!gpsOn())return;
  if(!navigator.geolocation)return tell('เครื่องนี้ไม่รองรับ GPS');
- gpsWatch=navigator.geolocation.watchPosition(({coords:c,timestamp})=>{
-  if(!gpsOn())return;
+ const generation=gpsGeneration;
+ const valid=()=>generation===gpsGeneration&&gpsOn();
+ const accept=({coords:c,timestamp})=>{
+  if(!valid()||!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude))return;
+  if(fix&&timestamp<fix.time)return;
+  clearTimeout(gpsRetry);
   if(!fix||age(fix)>=60000)next=0;
   fix={lat:c.latitude,lng:c.longitude,accuracy:c.accuracy,time:timestamp,speed:c.speed>=0&&c.speed!=null?3.6*c.speed:null};
-  draw();roster();if(follow&&!scanning)map?.panTo(pos(fix));header()
- },e=>{tell(e.code===1?'กรุณาอนุญาตตำแหน่งในเบราว์เซอร์':'ยังหาตำแหน่งไม่ได้');if(e.code===1)disableGPS()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})
+  draw();roster();if(follow&&(!scanning||routePlan))map?.panTo(pos(fix));header()
+ };
+ const failed=e=>{
+  if(!valid())return;
+  if(e.code===1){disableGPS();return tell('อนุญาตตำแหน่งในเบราว์เซอร์ แล้วกดเปิด GPS ใหม่')}
+  tell('กำลังเชื่อมต่อ GPS ใหม่');
+  clearTimeout(gpsRetry);gpsRetry=setTimeout(()=>{if(valid()&&!document.hidden&&(!fix||age(fix)>=60000))startGPS()},15000)
+ };
+ navigator.geolocation.getCurrentPosition(accept,failed,{enableHighAccuracy:false,maximumAge:10000,timeout:12000});
+ gpsWatch=navigator.geolocation.watchPosition(accept,failed,{enableHighAccuracy:true,maximumAge:5000,timeout:25000})
 }
 function disableGPS(){
  endRoute();
@@ -616,13 +629,14 @@ $('routeInfo').onclick=()=>{
  routeTo(target,name,profile)
 };
 async function routeTo(p,name,profile){
- if(!map||!fix||!gpsOn()||age(fix)>=60000)return tell('เปิด GPS แล้วรอพิกัดใหม่ก่อนนำทาง');
+ if(!map)return tell('รอแผนที่โหลดก่อนนำทาง');
+ if(!fix||!gpsOn()||age(fix)>=60000){if(gpsOn())startGPS();else $('gps').click();return tell('กำลังรับพิกัดต้นทาง · เมื่อ GPS พร้อมให้กดเริ่มนำทางอีกครั้ง')}
  if(performance.now()-lastRoute<1500)return tell('รอสักครู่ก่อนคำนวณใหม่');
  if(!confirm('คำนวณทาง'+name+'ไปยัง '+p.name+(p.time?' ('+stamp(p)+')':'')+'? ส่งพิกัดต้นทาง จุดผ่าน และปลายทางไปยัง FOSSGIS / OSRM ซึ่งบันทึกคำขอในระบบ'))return;
  const path=[pos(fix),...stops.map(s=>s.split(',').map(Number)),pos(p)].map(([lat,lng])=>lng.toFixed(5)+','+lat.toFixed(5)).join(';');
  endRoute();lastRoute=performance.now();routePlan={p,name,profile};
  const ac=routeAbort=new AbortController(),timer=setTimeout(()=>ac.abort(),18000);
- fold();follow=false;$('routeBar').hidden=false;$('routeInfo').textContent='กำลังหาเส้นทาง'+name+'…';
+ fold();follow=true;$('routeBar').hidden=false;$('routeInfo').textContent='กำลังหาเส้นทาง'+name+'…';
  try{
   const response=await fetch('https://routing.openstreetmap.de/routed-'+profile+'/route/v1/driving/'+path+'?overview=full&geometries=geojson&steps=false',{signal:ac.signal});
   if(!response.ok)throw Error();
@@ -693,9 +707,15 @@ function details(p){
  if(!p.by&&!p.local)btn('ปักหมุดที่นี่',()=>editPin({lat:p.lat,lng:p.lng,name:p.name}));
  if(stops.length<3)btn('เพิ่มทางผ่าน ลำดับ '+(stops.length+1),()=>{stops.push(coords(p));tell('เพิ่มแล้ว');fold()});
  if(stops.length)btn('ล้างทางผ่าน '+stops.length+' จุด',()=>{stops=[];details(p)});
- el('small','เส้นทางบนแผนที่นี้ · เส้นสีฟ้าตามทางจริง เส้นประเขียวคือระยะตรง');
- const group=row();
- for(const [name,profile] of [['เดิน','foot'],['รถ','car'],['จักรยาน','bike']])btn(name,()=>routeTo(p,name,profile),group)
+ el('small','เลือกวิธีเดินทาง · เส้นสีฟ้าคือเส้นทางตามถนน');
+ const group=row();let chosen=['รถ','car'];
+ const options=[];
+ for(const [name,profile] of [['เดิน','foot'],['รถ','car'],['จักรยาน','bike']]){
+  const b=btn(name,()=>{chosen=[name,profile];for(const x of options){x.classList.toggle('hot',x===b);x.setAttribute('aria-pressed',String(x===b))}},group);
+  options.push(b);b.classList.toggle('hot',profile==='car');b.setAttribute('aria-pressed',String(profile==='car'))
+ }
+ const go=btn('➤ เริ่มนำทาง',()=>routeTo(p,...chosen));go.className='hot';go.style.cssText='width:100%;background:#1763d6;color:white;margin-top:8px';
+ if(!fix||age(fix)>=60000)el('small','ยังไม่มีพิกัดต้นทาง · เปิด GPS และอนุญาตตำแหน่งก่อน')
 }
 function pins(){
  openPanel('pins','หมุด · '+allPins().length);el('small','แตะแผนที่ค้างครึ่งวินาทีแล้วปล่อยเพื่อปักหมุด');
