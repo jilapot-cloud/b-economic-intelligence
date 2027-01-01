@@ -1,66 +1,449 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.3.7</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f5f5ed;color:#254f3b}main{height:100dvh;display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));gap:9px}header{display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:26px}small{font-size:12px}#map{flex:1;min-height:100px;border-radius:16px;background:#dfe8d7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats div{background:white;border-radius:12px;padding:8px;font-size:12px}.stats b{display:block;font-size:20px}button{border:0;border-radius:12px;padding:12px;background:#254f3b;color:white;font:inherit;flex:1}button:disabled{opacity:.45}.buttons{display:flex;gap:6px}#status{font-size:13px;min-height:20px}#stop{background:#984b42}main{padding:5px;gap:4px}header{padding:0 5px}h1{font-size:21px}header small{font-size:10px}#map{min-height:0;border-radius:9px}button{padding:6px;font-size:13px;min-height:32px}.stats div{padding:4px 6px;font-size:10px}.stats b{font-size:14px;white-space:nowrap}#status,#roomstatus,#friendstatus{font-size:11px!important;min-height:0}main>small{font-size:9px;line-height:1.2}#maptools{gap:4px!important;right:5px!important;top:5px!important}#maptools button{width:34px;height:34px;padding:0!important;font-size:17px!important;background:white;color:#254f3b;box-shadow:0 1px 5px #0003;border-radius:8px}#invite button{padding:4px}#roomlink{font-size:12px!important}#glass{position:absolute;z-index:1001;left:8px;bottom:24px;width:min(220px,85%);background:#ffffffb8;backdrop-filter:blur(12px);border:1px solid white;border-radius:12px;box-shadow:0 3px 12px #0002;color:#254f3b}#dragchat{display:flex;align-items:center;padding:4px 8px;touch-action:none;cursor:grab;font-size:12px}#dragchat button{flex:none;margin-left:auto;min-height:26px;padding:3px 8px}#chatlog{max-height:85px;overflow:auto;overflow-wrap:anywhere;font-size:12px;padding:4px}#chatbody{padding:4px}#chatbody input{min-width:0;flex:1;font-size:16px;width:100%}#chatbody button{flex:none}#meetinfo{font-size:11px}#glass.compact{width:auto;min-width:42px}#glass.compact #dragchat{padding:3px 5px;gap:4px}#glass.compact #togglechat{margin-left:0}.leaflet-tooltip.speedtag{background:#fffffff0;border:0;border-radius:7px;padding:3px 6px;font-size:11px;font-weight:600;color:#254f3b;box-shadow:0 1px 4px #0002}html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{background:#f5f7fa;color:#25354a}main{height:100dvh;padding:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);gap:2px;overflow:hidden}header{height:38px;flex:none;padding:0 9px}h1{font-size:19px;letter-spacing:-.5px}button{background:#3478ef;border-radius:8px;min-height:36px;flex:none}#theme{background:transparent;color:inherit;width:40px;font-size:21px}.roomstrip{display:flex;gap:5px;align-items:center;padding:0 5px;height:40px;flex:none;min-width:0}#host{width:40px;font-size:23px;padding:0}#rooms{display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none;touch-action:pan-x}#rooms>*{flex:none}#directory{font-size:11px;color:#68778b;padding:6px;background:#e9eef4;border-radius:8px}#rooms button{font-size:11px;background:#e9eef4;color:#25456c;padding:0 9px}#map{border-radius:0;flex:1;min-height:0}#roomstatus,#friendstatus,#meetinfo,#status{padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;line-height:15px}#invite{padding:0 5px}#invite:not([hidden]){display:flex;gap:4px}#roomlink{min-width:0;flex:1}#diagnostics{font-size:11px;padding:0 7px;flex:none}#diagnostics summary{cursor:pointer}#diagnostics .stats{margin:2px 0}.gpsbar{padding:0 5px;gap:4px;flex:none}.gpsbar button{flex:1;min-height:36px}.privacy{padding:0 5px;font-size:8px!important;flex:none}#glass{left:auto;right:8px;bottom:30px;max-width:90%;max-height:80%;overflow:hidden}#glass.compact{width:auto}#glass:not(.compact){resize:both;min-width:150px;min-height:100px}#chatlog{max-height:110px}body.dark{background:#17212c;color:#e5edf5}body.dark #directory,body.dark #rooms button{background:#344252;color:#e5edf5}body.dark .stats div{background:#344252}body.dark .leaflet-tile-pane{filter:brightness(.72) saturate(.75)}body.dark #theme{color:#ffd47d}body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}main{padding-left:6px;padding-right:6px;gap:5px}header{height:42px}h1 span{color:var(--accent)}button,#rooms button,#maptools button{background:var(--base);color:var(--ink);box-shadow:var(--raised);border:0;border-radius:10px}button:active:not(:disabled){box-shadow:var(--inset)}#host,#start{background:var(--accent);color:#fff}#stop{background:#a64c43;color:white}#theme{background:var(--base);box-shadow:var(--raised);min-height:32px}#rooms{padding:5px 4px}#directory{background:var(--base);color:var(--ink);box-shadow:var(--inset)}.roomstrip{height:44px}#map{border-radius:13px;box-shadow:var(--inset);overflow:hidden;border:2px solid var(--base)}#glass{background:#f1f2f5d9;color:#414650;border:1px solid #ffffffb0;box-shadow:4px 4px 12px #0002;backdrop-filter:blur(14px)}#glass button{color:#a84417;background:#f1f2f5}#glass.compact{border-radius:22px}#dragchat{min-height:38px}#maptools button{background:#e5e7ec;color:#b34b1d}.gpsbar{padding:4px 5px;gap:9px}.stats div{background:var(--base);box-shadow:var(--inset)}.leaflet-tooltip.speedtag{color:#414650;background:#f7f7f7}.privacy{line-height:1.2}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}body.dark #directory,body.dark #rooms button,body.dark .stats div{background:var(--base);color:var(--ink)}body.dark #maptools button{background:var(--base);color:#ffad7d}body.dark #glass{background:#303743e8;color:#f5f5f5}body.dark #theme{color:#ffad7d} #placeForm{display:flex;gap:5px;padding:2px 5px;flex:none}#placeQuery{min-width:0;flex:1;font-size:16px;border:0;border-radius:9px;padding:6px;background:var(--base);color:var(--ink);box-shadow:var(--inset)}#placeResults{max-height:120px;overflow:auto;padding:0 5px;flex:none}#placeResults button{display:block;width:100%;text-align:left;margin:3px 0;white-space:normal} #invite{display:none!important}#glass.compact{width:max-content;right:auto;min-width:42px}#placeForm[hidden],#placeResults[hidden]{display:none}#diagnostics{position:absolute;z-index:1002;left:8px;top:8px;background:var(--base);border-radius:10px;max-width:75%;padding:5px}#diagnostics summary{list-style:none}#diagnostics:not([open]){display:none}#roomstatus,#friendstatus,#status{font-size:10px!important}#rooms button{max-width:160px;overflow:hidden;text-overflow:ellipsis}#placeForm{position:absolute;top:8px;left:48px;right:48px;z-index:1003;background:var(--base);border-radius:10px}#placeResults{position:absolute;top:52px;left:48px;right:48px;z-index:1003;background:var(--base);border-radius:10px} #rooms [hidden]{display:none!important}#glass.compact{right:auto!important} #maptools{gap:3px!important}#maptools button{width:64px!important;height:44px!important;min-height:44px!important;display:flex;align-items:center;justify-content:center;gap:3px;font-size:11px!important;font-weight:700;padding:2px!important;line-height:1;touch-action:manipulation}#maptools button svg{width:18px;height:18px;flex:none}#maptools button:active{background:#c65a23!important;color:white!important;transform:scale(.95)}@media(max-height:520px){#maptools{grid-template-columns:repeat(2,64px)}} #glass{z-index:1004!important;pointer-events:auto!important}#chatbody input{user-select:text!important;-webkit-user-select:text!important;touch-action:manipulation!important;pointer-events:auto!important;font-size:16px!important}#chatForm button{min-height:44px;touch-action:manipulation} html,body{width:100%;overflow:hidden;overscroll-behavior:none}main{position:fixed;inset:0 auto auto 0;width:100%;height:var(--bnViewport,100dvh);max-height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);gap:3px}#map{flex:1 1 0;min-height:0;min-width:0}#rooms{flex:1;overflow-x:auto;overflow-y:hidden}#maptools{grid-template-columns:64px!important;max-height:100%;overflow-y:auto;scrollbar-width:none}#glass:not(.compact){width:min(240px,calc(100% - 82px));max-width:calc(100% - 82px);min-width:0;max-height:85%;resize:none}#chatbody{min-width:0}#chatlog{max-height:min(110px,22dvh);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}#chatForm{min-width:0}#chattext{width:0;min-width:0}#placeForm,#placeResults{right:76px;left:8px}#status,#friendstatus,#roomstatus{line-height:13px}.privacy{display:none}.gpsbar{padding:2px 5px}.gpsbar button{min-height:44px}@media(max-height:480px){header{height:30px}.roomstrip{height:36px}#maptools button{height:36px!important;min-height:36px!important}#friendstatus,#meetinfo{display:none}} </style><main><header><h1><span>BN</span> Together.</h1><button id="theme" aria-label="สลับธีม">☾</button></header><div class="roomstrip"><button id="host" aria-label="สร้างห้อง">＋</button><div id="rooms"><button id="refreshRooms" aria-label="รีเฟรชห้อง">↻</button><span id="publicRooms" style="display:flex;gap:5px"></span><button id="roomChip" hidden></button><button id="copyMini" hidden>⧉ เชิญ</button><span id="directory">ยังไม่เชื่อมรายชื่อห้องกลาง</span><button id="join">เข้าด้วยลิงก์</button><button id="leave" disabled>ออกห้อง</button></div></div><div id="roomstatus" style="font-size:13px">ยังไม่ได้เชื่อมเพื่อน</div><div id="invite" hidden><input id="roomlink" readonly style="width:100%;font-size:16px"><button id="copylink">คัดลอกลิงก์</button></div><form id="placeForm" hidden><input id="placeQuery" placeholder="ค้นหาสถานที่นัดพบ" maxlength="150" required><button>ค้นหา</button></form><div id="placeResults" hidden></div><div id="map" style="position:relative"><div id="maptools" style="position:absolute;right:8px;top:8px;z-index:1000;display:grid;gap:6px"><button id="locme" style="padding:8px;font-size:13px" aria-label="กลับตำแหน่งฉัน" title="ฉัน"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2'/><path d='M12 2v3m0 14v3M2 12h3m14 0h3'/></svg><span>ฉัน</span></button><button id="locfriend" style="padding:8px;font-size:13px" aria-label="ตำแหน่งเพื่อน" title="เพื่อน"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='7' r='3'/><path d='M5 21v-3a7 7 0 0 1 14 0v3'/></svg><span>เพื่อน</span></button><button id="locboth" style="padding:8px;font-size:13px" aria-label="แสดงทั้งคู่" title="ทั้งคู่"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6'/></svg><span>ทุกคน</span></button><button id="searchToggle" aria-label="ค้นหาสถานที่"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='10' cy='10' r='6'/><path d='m15 15 6 6'/></svg><span>ค้นหา</span></button><button id="gpsInfo" aria-label="ข้อมูล GPS"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><path d='M12 11v6m0-10v1'/></svg><span>ข้อมูล</span></button><button id="meet" title="ปักหมุดนัดพบ" aria-label="ปักหมุดนัดพบ"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z'/><circle cx='12' cy='10' r='2'/></svg><span>นัดพบ</span></button></div><div id="glass" class="compact"><div id="dragchat">☏ <span id="unread"></span><button id="togglechat">+</button></div><div id="chatbody" hidden><div id="chatlog"></div><form id="chatForm" class="buttons"><input id="chattext" maxlength="500" placeholder="ข้อความ"><button>ส่ง</button></form></div></div></div><div id="meetinfo" hidden></div><div id="friendstatus" style="font-weight:bold;font-size:14px">ยังไม่มีตำแหน่งเพื่อน</div><details id="diagnostics"><summary>ข้อมูล GPS</summary><div class="stats"><div>ระยะทาง<b id="distance">0 ม.</b></div><div>ความเร็ว<b id="speed">—</b></div><div>ความแม่นยำ<b id="accuracy">—</b></div></div></details><div id="status" role="status">ยังไม่ได้เปิด GPS · พิกัดอยู่ในหน่วยความจำเครื่องนี้</div><div class="buttons gpsbar"><button id="start">เริ่ม GPS</button><button id="stop" disabled>หยุด</button><button id="demo">จำลอง</button></div><small class="privacy">แผนที่ออนไลน์รับคำขอภาพแผนที่ตามบริเวณที่เปิดดู · แชร์ GPS เฉพาะเมื่อเชื่อมเพื่อนและกดเริ่ม GPS · ใช้บริการประสาน PeerJS ภายนอก</small></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>const $=id=>document.getElementById(id);let followMe=true;let watch=null,timer=null,points=[],total=0,prev=null,map,marker,line,ring;function status(s){$('status').textContent=s}try{map=L.map('map').setView([13.75,100.5],11);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);line=L.polyline([],{color:'#e96e32',weight:5}).addTo(map)}catch(e){status('โหลดแผนที่ไม่สำเร็จ แต่ยังทดสอบ GPS ได้')}function halt(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;clearInterval(timer);timer=null;$('start').disabled=false;$('stop').disabled=true;$('demo').disabled=false}function reset(){halt();points=[];total=0;prev=null;$('distance').textContent='0 ม.';$('speed').textContent='—';$('accuracy').textContent='—';if(map){line.setLatLngs([]);if(marker)marker.remove();if(ring)ring.remove();marker=ring=null}}function dist(a,b){let r=Math.PI/180,x=(b[0]-a[0])*r,y=(b[1]-a[1])*r,h=Math.sin(x/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,h)))}function update(c,t,sim){if(!sim && typeof sendFix==="function")sendFix(c,t);let p=[c.latitude,c.longitude];$('accuracy').textContent=Math.round(c.accuracy)+' ม.';$('speed').textContent=c.speed==null?'—':(c.speed*3.6).toFixed(1)+' กม./ชม.';if(c.accuracy<=50){if(!prev||dist(prev,p)>=5){if(prev)total+=dist(prev,p);prev=p;points.push(p);if(line)line.setLatLngs(points)}}$('distance').textContent=total<1000?Math.round(total)+' ม.':(total/1000).toFixed(2)+' กม.';if(map){if(!marker){marker=L.circleMarker(p,{radius:9,color:'white',weight:3,fillColor:'#e96e32',fillOpacity:1}).addTo(map);ring=L.circle(p,{radius:c.accuracy,weight:1}).addTo(map);map.setView(p,17)}else{marker.setLatLng(p);ring.setLatLng(p).setRadius(c.accuracy);if(followMe)map.panTo(p)}speedLabel(marker,sim?'จำลอง':myName,Number.isFinite(c.speed)&&c.speed>=0?c.speed*3.6:null)}status((sim?'จำลอง':'GPS จริง')+' · '+new Date(t).toLocaleTimeString('th-TH')+(c.accuracy>50?' · พิกัดคลาดเคลื่อนสูง ไม่รวมระยะทาง':''))}const gpsIntentKey='bnGpsIntent';function gpsIntent(on){try{if(on)sessionStorage.setItem(gpsIntentKey,'1');else sessionStorage.removeItem(gpsIntentKey)}catch(e){}}function wantsGPS(){try{return sessionStorage.getItem(gpsIntentKey)==='1'}catch(e){return false}}function startGPS(fresh=false){if(fresh)reset();else if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}if(!navigator.geolocation){status('เบราว์เซอร์ไม่รองรับ GPS');return}gpsIntent(true);$('start').disabled=$('demo').disabled=true;$('stop').disabled=false;status('กำลังเชื่อม GPS…');watch=navigator.geolocation.watchPosition(p=>update(p.coords,p.timestamp,false),e=>{status('GPS: '+e.message);if(e.code===1){gpsIntent(false);halt()}},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}$('start').onclick=()=>startGPS(true);$('stop').onclick=()=>{gpsIntent(false);halt();status('หยุดติดตามแล้ว · ตำแหน่งล่าสุดค้างบนจอ')};$('demo').onclick=()=>{gpsIntent(false);reset();$('start').disabled=$('demo').disabled=true;$('stop').disabled=false;let i=0;function tick(){update({latitude:13.75+i*.00008,longitude:100.5+i*.00005,accuracy:8,speed:5},Date.now(),true);i++}tick();timer=setInterval(tick,1000)};</script><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script>
-let roomName='';let myName="ฉัน";let peer=null,conn=null,own=null,remote=null,friendMarker=null,friendLine=null,roomTimer=null;
-const rs=s=>$('roomstatus').textContent=s;
-function refreshFriend(){refreshMeet();if(!remote)return;let age=Math.max(0,Math.round((Date.now()-remote.received)/1000));let d=own?Math.round(dist(own.p,remote.p)):null;$('friendstatus').textContent='เพื่อน: '+(d===null?'รอ GPS ของเรา':d+' ม. (แนวตรง)')+' · ล่าสุด '+age+' วิ'+(age>30?' · ข้อมูลเก่า':'')+(own?' · คลาดเคลื่อนรวมประมาณ '+Math.round(own.a+remote.a)+' ม.':'');if(map&&own&&friendLine)friendLine.setLatLngs([own.p,remote.p])}
-function sendFix(c,t){own={p:[c.latitude,c.longitude],a:c.accuracy,t,name:myName,s:Number.isFinite(c.speed)&&c.speed>=0?c.speed*3.6:null};if(conn&&conn.open&&watch!==null)conn.send({kind:'gps',...own});refreshFriend()}
-function clearFriend(){remote=null;if(friendMarker)friendMarker.remove();if(friendLine)friendLine.remove();friendMarker=friendLine=null;$('friendstatus').textContent='ยังไม่มีตำแหน่งเพื่อน'}
-function closeRoom(){$('roomChip').hidden=true;$('copyMini').hidden=true;clearExtras();let c=conn,p=peer;conn=peer=null;if(c)c.close();if(p)p.destroy();clearInterval(roomTimer);clearFriend();$('host').disabled=$('join').disabled=false;$('leave').disabled=true;$('invite').hidden=true;rs('ออกห้องแล้ว · หยุดแชร์ตำแหน่ง')}
-function wire(c){if(conn&&conn!==c){c.close();return}conn=c;c.on('open',()=>{$('roomChip').textContent=roomName+' · 2 คน';rs('เชื่อมเพื่อนแล้ว · ทั้งสองคนกดเริ่ม GPS');if(own&&watch!==null)c.send({kind:'gps',...own});if(meetPoint)c.send({kind:'meet',p:meetPoint})});c.on('data',v=>{if(v?.kind==='chat'){if(typeof v.text==='string')addChat('เพื่อน',v.text.slice(0,500));return}if(v?.kind==='meet'){if(validPoint(v.p))setMeet(v.p);return}if(v?.kind==='clearmeet'){setMeet(null);return}if(v?.kind==='stop'){clearFriend();return}if(v?.kind!=='gps'||!Array.isArray(v.p)||v.p.length!==2||!v.p.every(Number.isFinite)||Math.abs(v.p[0])>90||Math.abs(v.p[1])>180||!Number.isFinite(v.a)||v.a<0)return;remote={p:v.p,a:v.a,received:Date.now(),name:typeof v.name==='string'?v.name.slice(0,24):'เพื่อน',s:Number.isFinite(v.s)&&v.s>=0?v.s:null};if(map){if(!friendMarker){friendMarker=L.circleMarker(v.p,{radius:10,color:'white',weight:3,fillColor:'#586975',fillOpacity:1}).addTo(map);friendLine=L.polyline([],{color:'#586975',dashArray:'6 6'}).addTo(map)}else friendMarker.setLatLng(v.p);speedLabel(friendMarker,remote.name,remote.s)}refreshFriend()});c.on('close',()=>{if(conn===c){conn=null;$('roomChip').textContent=roomName+' · 1 คน';rs('เพื่อนหลุดการเชื่อมต่อ · ตำแหน่งล่าสุดอาจเก่า')}});c.on('error',()=>rs('เชื่อมต่อเพื่อนไม่สำเร็จ'))}
-function openRoom(id){let title=id?'ห้องเพื่อน':prompt('ตั้งชื่อห้อง','เที่ยวด้วยกัน');if(title===null)return;let n=prompt('ชื่อที่แสดงบนแผนที่',myName==='ฉัน'?'':myName);if(n===null)return;myName=n.trim().slice(0,24)||'ฉัน';if(own)own.name=myName;if(typeof Peer==='undefined'){rs('โหลดระบบเชื่อมต่อไม่ได้');return}closeRoom();roomName=title.trim().slice(0,32)||'ห้องของฉัน';$('roomChip').hidden=false;$('roomChip').textContent=roomName+' · 1 คน';$('host').disabled=$('join').disabled=true;$('leave').disabled=false;rs('กำลังเชื่อมต่อ…');let key=id||'bn-'+crypto.randomUUID();peer=id?new Peer():new Peer(key);peer.on('open',()=>{if(id){wire(peer.connect(id,{reliable:true}));rs('รอเชื่อมเจ้าของห้อง')}else{let u=new URL(location.href);u.searchParams.set('room',key);$('roomlink').value=u.href;$('invite').hidden=false;$('copyMini').hidden=false;rs('ส่งลิงก์ให้เพื่อน 1 คน · รอเข้าร่วม')}});peer.on('connection',wire);peer.on('error',e=>rs('เชื่อมต่อไม่ได้: '+e.type+' · กดออกห้องแล้วลองใหม่'));roomTimer=setInterval(refreshFriend,1000)}
-$('host').onclick=()=>openRoom(null);$('join').onclick=()=>{let v=prompt('วางลิงก์ห้องจากเพื่อน');if(!v)return;try{let id=new URL(v).searchParams.get('room');if(!/^bn-[a-f0-9-]{36}$/.test(id||''))throw Error();openRoom(id)}catch(e){rs('ลิงก์ห้องไม่ถูกต้อง')}};$('leave').onclick=closeRoom;$('copylink').onclick=async()=>{try{await navigator.clipboard.writeText($('roomlink').value);rs('คัดลอกลิงก์แล้ว ส่งให้เพื่อน')}catch(e){prompt('คัดลอกลิงก์เชิญ',$('roomlink').value)}};$('stop').addEventListener('click',()=>{own=null;if(conn?.open)conn.send({kind:'stop'})});$('demo').addEventListener('click',()=>{own=null;if(conn?.open)conn.send({kind:'stop'})});let incoming=new URL(location.href).searchParams.get('room');if(false&&/^bn-[a-f0-9-]{36}$/.test(incoming||'')){$('join').textContent='เข้าห้องเพื่อน';$('join').onclick=()=>openRoom(incoming);rs('ได้รับคำเชิญ · กดเข้าห้องเพื่อน')}
-if(map){L.DomEvent.disableClickPropagation($('maptools'));L.DomEvent.disableScrollPropagation($('maptools'));map.on('dragstart',()=>{followMe=false})}$('locme').onclick=()=>{if(!map||!marker){rs('กดเริ่ม GPS ก่อน');return}followMe=true;map.setView(marker.getLatLng(),17)};$('locfriend').onclick=()=>{if(!map||!friendMarker){rs('ยังไม่มีตำแหน่งเพื่อน');return}followMe=false;map.setView(friendMarker.getLatLng(),17)};$('locboth').onclick=()=>{if(!map||!marker||!friendMarker){rs('รอ GPS ของทั้งสองคน');return}followMe=false;map.fitBounds(L.latLngBounds([marker.getLatLng(),friendMarker.getLatLng()]),{padding:[45,45],maxZoom:17})};
-let meetPoint=null,meetMarker=null,picking=false,unread=0;
-function validPoint(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180}
-function refreshMeet(){if(!meetPoint)return;let fmt=p=>p?Math.round(dist(p,meetPoint))+' ม.':'—';$('meetinfo').textContent='📍 นัดพบ · ฉัน '+fmt(own?.p)+' · เพื่อน '+fmt(remote?.p)+' (แนวตรง)'}
-function setMeet(p){meetPoint=p;if(meetMarker)meetMarker.remove();meetMarker=null;$('meetinfo').hidden=!p;if(p&&map){meetMarker=L.marker(p).addTo(map).bindTooltip('📍 จุดนัดพบ',{permanent:true});refreshMeet()}}
-function clearExtras(){setMeet(null);$('chatlog').replaceChildren();unread=0;$('unread').textContent='';picking=false}
-$('meet').onclick=()=>{if(meetPoint&&confirm('ลบหมุดนัดพบเดิม?')){setMeet(null);if(conn?.open)conn.send({kind:'clearmeet'});return}picking=true;followMe=false;rs('แตะตำแหน่งบนแผนที่เพื่อปักหมุด')};
-if(map)map.on('click',e=>{if(!picking)return;picking=false;let p=[e.latlng.lat,e.latlng.lng];setMeet(p);if(conn?.open){conn.send({kind:'meet',p});rs('ส่งหมุดนัดพบแล้ว')}else rs('หมุดในเครื่องนี้ · ยังไม่ได้เชื่อมเพื่อน')});
-function addChat(name,msg){let el=document.createElement('div');el.textContent=name+' · '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' : '+msg;$('chatlog').append(el);while($('chatlog').children.length>100)$('chatlog').firstChild.remove();$('chatlog').scrollTop=$('chatlog').scrollHeight;if(name==='เพื่อน'&&$('chatbody').hidden)$('unread').textContent=' ('+(++unread)+')'}
-$('chatForm').onsubmit=async e=>{e.preventDefault();const input=$('chattext'),v=input.value.trim(),q=centralRoom||approvedRoom;if(!v)return;if(!q){rs('เข้าห้องก่อนส่งข้อความ');return}const b=$('chatForm').querySelector('button');if(b.disabled)return;b.disabled=true;try{const j=await api({action:'liveSync',roomId:q.roomId,memberId:q.memberId||q.ownerId,message:v});if(j.status!=='OK')throw Error(j.status);renderCentralChat(j);if(input.value.trim()===v)input.value='';rs('ส่งข้อความแล้ว')}catch(err){rs('ส่งไม่สำเร็จ · ข้อความยังอยู่: '+err.message)}finally{b.disabled=false}};
-$('togglechat').onclick=()=>{let b=$('chatbody');b.hidden=!b.hidden;$('glass').classList.toggle('compact',b.hidden);$('togglechat').textContent=b.hidden?'+':'−';if(!b.hidden){unread=0;$('unread').textContent=''}clampChat()};
-let g=$('glass'),h=$('dragchat'),drag=null;function clampChat(){const p=$('map'),rail=$('maptools'),w=p.clientWidth,h=p.clientHeight;const maxX=Math.max(0,w-g.offsetWidth),maxY=Math.max(0,h-g.offsetHeight);let x=Math.max(0,Math.min(maxX,g.offsetLeft)),y=Math.max(0,Math.min(maxY,g.offsetTop));const rx=rail.offsetLeft,ry=rail.offsetTop,rw=rail.offsetWidth,rh=rail.offsetHeight;if(x+g.offsetWidth+5>rx&&x<rx+rw+5&&y+g.offsetHeight+5>ry&&y<ry+rh+5){if(rx-g.offsetWidth-5>=0)x=rx-g.offsetWidth-5;else if(ry+rh+5<=maxY)y=ry+rh+5;else x=0}g.style.right='auto';g.style.left=x+'px';g.style.top=y+'px';g.style.bottom='auto'}
-if(map){L.DomEvent.disableClickPropagation(g);L.DomEvent.disableScrollPropagation(g)}
-h.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX-g.offsetLeft,e.clientY-g.offsetTop];h.setPointerCapture(e.pointerId);e.stopPropagation()};h.onpointermove=e=>{if(!drag)return;g.style.left=e.clientX-drag[0]+'px';g.style.top=e.clientY-drag[1]+'px';g.style.bottom='auto';clampChat()};h.onpointerup=h.onpointercancel=()=>{drag=null;try{localStorage.setItem('bnChatPos',JSON.stringify([g.offsetLeft,g.offsetTop]))}catch(e){}};try{let p=JSON.parse(localStorage.getItem('bnChatPos'));if(Array.isArray(p)){g.style.left=p[0]+'px';g.style.top=p[1]+'px';clampChat()}}catch(e){}window.addEventListener('resize',clampChat);
-function speedLabel(m,n,s){if(!m)return;let el=document.createElement('span');el.textContent=n+' · '+(Number.isFinite(s)?s.toFixed(1):'—')+' กม./ชม.';if(m.getTooltip())m.setTooltipContent(el);else m.bindTooltip(el,{permanent:true,direction:'top',offset:[0,-10],className:'speedtag'});}$('theme').onclick=()=>{let dark=document.body.classList.toggle('dark');$('theme').textContent=dark?'☀':'☾';try{localStorage.setItem('bnTheme',dark?'dark':'light')}catch(e){}};try{if(localStorage.getItem('bnTheme')==='dark')$('theme').click()}catch(e){};if(map&&typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{map.invalidateSize({pan:false});clampChat()}).observe($('map')); 
-$('copyMini').onclick=()=> $('copylink').click();
-$('roomChip').onclick=()=>rs('ห้องนี้: '+roomName+' · '+(conn?.open?'2':'1')+' คน');
-$('map').append($('placeForm'),$('placeResults'),$('diagnostics'));
-$('searchToggle').onclick=()=>{const f=$('placeForm');f.hidden=!f.hidden;if(f.hidden)$('placeResults').hidden=true;else $('placeQuery').focus()};
-$('gpsInfo').onclick=()=>{$('diagnostics').open=!$('diagnostics').open};
-if(map){for(const id of ['placeForm','placeResults','diagnostics']){L.DomEvent.disableClickPropagation($(id));L.DomEvent.disableScrollPropagation($(id))}}
-const serverURL='https://script.google.com/macros/s/AKfycbzO_naU3rdkfu3xe3graPcSERGQZRZGUZloKf7_tvPouhyUDDfnKTxInyw-lzFPWR-2Lw/exec';
-(async()=>{try{const r=await fetch(serverURL,{signal:AbortSignal.timeout(12000)});const j=await r.json();$('directory').textContent=j.status==='ONLINE'&&j.database==='CONNECTED'?'เซิร์ฟเวอร์ออนไลน์':'เซิร์ฟเวอร์ตอบผิดรูปแบบ'}catch(e){$('directory').textContent='ยังตรวจสอบเซิร์ฟเวอร์ไม่ได้'}})();
-let lastSearch=0;const placeCache=new Map();
-$('placeForm').onsubmit=async e=>{e.preventDefault();const q=$('placeQuery').value.trim(), out=$('placeResults'), btn=e.currentTarget.querySelector('button');if(!q)return;out.hidden=false;out.textContent='กำลังค้นหา…';btn.disabled=true;try{let rows=placeCache.get(q);if(!rows){if(Date.now()-lastSearch<1500)throw Error('กรุณารอสักครู่');lastSearch=Date.now();const u=new URL('https://nominatim.openstreetmap.org/search');u.search=new URLSearchParams({q,format:'jsonv2',limit:'5','accept-language':'th,en'});const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('บริการค้นหาไม่พร้อม');rows=await r.json();placeCache.set(q,rows)}out.replaceChildren();if(!rows.length)out.textContent='ไม่พบสถานที่ ลองเพิ่มชื่อจังหวัด';for(const item of rows){const p=[Number(item.lat),Number(item.lon)];if(!validPoint(p))continue;const b=document.createElement('button');b.type='button';b.textContent=item.display_name;b.onclick=()=>{if(!map)return;followMe=false;picking=false;setMeet(p);map.setView(p,17);if(conn?.open)conn.send({kind:'meet',p});rs(conn?.open?'ส่งจุดนัดพบแล้ว':'ปักจุดนัดพบในเครื่องนี้');out.hidden=true;$('placeForm').hidden=true};out.append(b)}}catch(e){out.textContent='ค้นหาไม่สำเร็จ: '+e.message}finally{btn.disabled=false}};
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BN Together V0.4</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>body{--base:#e5e7ec;--ink:#414650;--accent:#e96e32;--raised:3px 3px 7px #bfc3cc,-3px -3px 7px #fff;--inset:inset 2px 2px 5px #c4c7ce,inset -2px -2px 5px #fff;background:var(--base);color:var(--ink)}body.dark{--base:#292e37;--ink:#e5e7ec;--accent:#f48143;--raised:3px 3px 7px #191c23,-3px -3px 7px #393f49;--inset:inset 2px 2px 5px #191c23,inset -2px -2px 5px #393f49;background:var(--base);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font:15px system-ui;overflow:hidden;overscroll-behavior:none}
+main,#map{position:absolute;inset:0;overflow:hidden}main{height:100dvh;bottom:auto;--top:max(9px,env(safe-area-inset-top));--bot:max(9px,env(safe-area-inset-bottom))}
+#map{z-index:0;background:#cad9d8}
+.glass,button,input,select{background:var(--base);color:var(--ink);border:0;border-radius:15px;font:inherit}
+.glass{position:absolute;z-index:2;background:color-mix(in srgb,var(--base) 91%,transparent);backdrop-filter:blur(14px);box-shadow:0 4px 18px #18243330;border:1px solid #ffffff60;padding:7px}
+button,input,select{padding:7px 11px;min-height:42px;min-width:0}
+button{box-shadow:var(--raised);font-weight:650;cursor:pointer;touch-action:manipulation;flex-shrink:0}
+button:active{transform:scale(.94);box-shadow:var(--inset)}button:disabled{opacity:.55}
+input,select{font-size:16px;box-shadow:var(--inset);width:100%}
+.hot{background:#b94309;color:white}
+[hidden]{display:none!important}
+.row{display:flex;align-items:center;gap:8px}
+header{top:var(--top);left:9px;right:9px}
+b em{color:var(--accent);font-style:normal}
+#room{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#net{font-size:12px;margin:6px 4px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#rail{right:9px;top:calc(var(--top) + 90px);bottom:calc(var(--bot) + 87px);overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;padding:6px;height:fit-content;max-height:calc(100% - var(--top) - var(--bot) - 180px)}
+#rail button{display:grid;justify-items:center;align-content:center;width:45px;height:51px;padding:0!important;font-size:12px!important}
+svg{width:21px;height:21px}
+footer{left:9px;right:9px;bottom:calc(var(--bot) + 18px);justify-content:space-around}
+footer button{flex:1;padding:6px 3px;font-size:14px;white-space:nowrap}
+#panel{z-index:5;display:flex;flex-direction:column;width:min(390px,100% - 82px);height:340px;overflow:hidden}
+#handle{touch-action:none;cursor:move;flex:1;padding:9px 2px;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#body,#log{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:6px;overflow-wrap:anywhere}
+#body>*{margin-bottom:9px}#body>button{width:100%;text-align:left}
+#body .row{overflow:auto;padding:6px}
+#chat{display:flex;flex-direction:column;flex:1;min-height:0}
+#quick{overflow:auto;padding:5px;font-size:13px}
+#log div{background:var(--base);padding:8px 10px;border-radius:12px;margin:6px 0;white-space:pre-wrap}
+#log .mine{border-left:4px solid var(--accent)}
+small{display:block;font-size:12px;opacity:.85}
+#resize{touch-action:none;cursor:nwse-resize}
+#notice{z-index:8;top:calc(var(--top) + 84px);left:10px;max-width:calc(100% - 85px);pointer-events:none;background:#24313c;color:white}
+.leaflet-tooltip.tag{border:0;background:#182433eb;color:white;font:600 13px system-ui;padding:4px 7px;border-radius:9px;max-width:165px;overflow:hidden;text-overflow:ellipsis}
+.leaflet-tooltip.tag:before{display:none}
+@media(max-height:535px){main.open header,main.open footer,main.open #rail{display:none}#quick{display:none}}
+@media(max-width:365px){header b{font-size:12px}footer button{font-size:12px}}
+</style>
+<main id="screen">
+<div id="map"></div>
+<header class="glass"><div class="row"><b><em>BN</em> Together.</b><button id="room">เลือกห้อง</button><button id="theme" aria-label="สลับธีม">◐</button></div><div id="net" role="status">กำลังเชื่อมต่อ…</div></header>
+<nav class="glass" id="rail"><button id="locme" style="padding:8px;font-size:13px" aria-label="กลับตำแหน่งฉัน" title="ฉัน"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2'/><path d='M12 2v3m0 14v3M2 12h3m14 0h3'/></svg><span>ฉัน</span></button><button id="locfriend" style="padding:8px;font-size:13px" aria-label="ตำแหน่งเรดาร์" title="เรดาร์"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='7' r='3'/><path d='M5 21v-3a7 7 0 0 1 14 0v3'/></svg><span>เรดาร์</span></button><button id="locboth" style="padding:8px;font-size:13px" aria-label="แสดงทั้งคู่" title="ทั้งคู่"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6'/></svg><span>ทุกคน</span></button><button id="searchToggle" aria-label="ค้นหาสถานที่"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='10' cy='10' r='6'/><path d='m15 15 6 6'/></svg><span>ค้นหา</span></button><button id="gpsInfo" aria-label="ทริป GPS"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><path d='M12 11v6m0-10v1'/></svg><span>ทริป</span></button><button id="meet" title="ปักหมุดหมุด" aria-label="ปักหมุดหมุด"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d='M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z'/><circle cx='12' cy='10' r='2'/></svg><span>หมุด</span></button></nav>
+<footer class="glass row"><button id="gps" class="hot">เปิด GPS</button><button id="talk">แชต</button><button id="pins">หมุด</button><button id="manage">ห้อง</button></footer>
+<section class="glass" id="panel" hidden>
+<div class="row"><b id="handle"></b><button id="resize" aria-label="ลากปรับขนาด">↔</button><button id="fold" aria-label="ย่อ">−</button></div>
+<div id="body"></div>
+<div id="chat" hidden><div id="log" role="log"></div><div class="row" id="quick"></div>
+<form id="send" class="row"><input id="msg" required maxlength="500" autocomplete="off" placeholder="ข้อความถึงทุกคน" enterkeyhint="send"><button class="hot" id="submit">ส่ง</button></form></div>
+</section>
+<div class="glass" id="notice" role="status" hidden></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
 
-let centralRoom=null,creatingRoom=false,joinRequest=null,busy=false,lastBeat=0,approvedRoom=null;const sessionKey="bnTogetherSessionV1";function saveSession(){try{if(centralRoom||joinRequest||approvedRoom)sessionStorage.setItem(sessionKey,JSON.stringify({centralRoom,joinRequest,approvedRoom}));else sessionStorage.removeItem(sessionKey)}catch(e){}}
-const panel=document.createElement('div');panel.style.cssText='position:absolute;z-index:1005;top:55px;left:12%;right:12%;background:var(--base);color:var(--ink);padding:12px;border-radius:12px;box-shadow:var(--raised)';panel.hidden=true;$('map').append(panel);if(map)L.DomEvent.disableClickPropagation(panel);
-async function api(data){const res=await fetch(serverURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});return res.json()}
-function showPanel(msg,choices=[]){panel.replaceChildren();const t=document.createElement('div');t.textContent=msg;panel.append(t);for(const [label,fn] of choices){const b=document.createElement('button');b.textContent=label;b.style.margin='5px';b.onclick=fn;panel.append(b)}panel.hidden=false}
-async function requestJoin(room){if(centralRoom||joinRequest||approvedRoom){rs('อยู่ในห้องหรือรออนุมัติแล้ว');return}if(busy){rs('กำลังตรวจสอบห้อง กรุณารอสักครู่');return}busy=true;rs('กำลังขอเข้าห้อง…');try{const j=await api({action:'requestJoin',roomId:room.roomId});if(j.status!=='OK')throw Error(j.status);joinRequest={...j,roomId:room.roomId,name:room.name};saveSession();showPanel('บอกเจ้าของห้อง: '+j.code+' · อายุ 60 วินาที',[['ยกเลิก',()=>{joinRequest=null;saveSession();panel.hidden=true}]]);rs('รอเจ้าของอนุมัติ')}catch(e){rs('ขอเข้าห้องไม่สำเร็จ: '+e.message)}finally{busy=false}}
-async function loadCentralRooms(){try{const res=await fetch(serverURL+'?action=rooms',{cache:'no-store',signal:AbortSignal.timeout(12000)});const j=await res.json();if(j.status!=='OK'||!Array.isArray(j.rooms))throw Error();const out=$('publicRooms');out.replaceChildren();for(const room of j.rooms){if(room.roomId===centralRoom?.roomId)continue;const b=document.createElement('button');b.textContent=String(room.name).slice(0,32);b.onclick=()=>requestJoin(room);out.append(b)}$('directory').textContent=j.rooms.length?'ห้องกลาง '+j.rooms.length:'ยังไม่มีห้องกลาง'}catch(e){$('directory').textContent='อ่านห้องกลางไม่สำเร็จ'}}
-$('refreshRooms').onclick=loadCentralRooms;
-$('host').onclick=async()=>{if(creatingRoom||leavingRoom||busy||centralRoom||joinRequest||approvedRoom){rs('กรุณาออกจากห้องเดิมหรือรอการตรวจสอบก่อน');return}const name=prompt('ตั้งชื่อห้อง','เที่ยวด้วยกัน');if(!name?.trim())return;creatingRoom=true;$('host').disabled=true;rs('กำลังบันทึกห้องกลาง…');try{const j=await api({action:'createRoom',name:name.trim().slice(0,32)});if(j.status!=='OK')throw Error(j.status);centralRoom=j;saveSession();lastBeat=Date.now();$('roomChip').hidden=false;$('roomChip').textContent=j.name+' · เจ้าของ';$('leave').disabled=false;rs('รอเพื่อนขอเข้าห้อง');await loadCentralRooms()}catch(e){rs('สร้างห้องยังไม่สำเร็จ: '+e.message+' · ตรวจรายชื่อก่อนลองใหม่')}finally{creatingRoom=false;$('host').disabled=!!centralRoom}};
-$('join').hidden=true;let leavingRoom=false;$('leave').onclick=async()=>{if(leavingRoom)return;const q=centralRoom||approvedRoom;if(!q&&!joinRequest)return;leavingRoom=true;$('leave').disabled=true;gpsIntent(false);halt();own=null;rs('กำลังออกจากห้อง…');try{if(q){const j=await api({action:'leaveRoom',roomId:q.roomId,memberId:q.memberId||q.ownerId});if(!['OK','ROOM_NOT_FOUND','ROOM_EXPIRED'].includes(j.status))throw Error(j.status)}centralRoom=null;joinRequest=null;approvedRoom=null;saveSession();panel.hidden=true;closeRoom();rs('ออกจากห้องแล้ว · สร้างห้องใหม่ได้');await loadCentralRooms()}catch(e){rs('ออกห้องไม่สำเร็จ: '+e.message+' · GPS หยุดแล้ว');$('leave').disabled=false}finally{leavingRoom=false}};
-let shownRequest='';
-async function tickCentral(){if(busy||creatingRoom||leavingRoom||document.hidden)return;busy=true;try{await loadCentralRooms();if(centralRoom){const base={roomId:centralRoom.roomId,ownerId:centralRoom.ownerId};if(Date.now()-lastBeat>60000){const h=await api({...base,action:'heartbeat'});if(h.status!=='OK')throw Error(h.status);lastBeat=Date.now()}const j=await api({...base,action:'pendingRequests'});if(j.status!=='OK')throw Error(j.status);const q=j.requests?.[0];if(q&&shownRequest!==q.requestId){shownRequest=q.requestId;showPanel('เลือกตัวเลขที่เพื่อนบอก',q.options.map(n=>[n,async()=>{if(busy){rs('กำลังตรวจสอบ กรุณากดอีกครั้ง');return}busy=true;rs('กำลังยืนยันตัวเลข…');panel.hidden=true;try{const v=await api({...base,action:'approve',requestId:q.requestId,code:n});rs(v.status==='APPROVED'?'อนุมัติแล้ว · ยังไม่แชร์ GPS':'ผลยืนยัน: '+v.status)}catch(e){rs('ยังยืนยันผลไม่ได้')}finally{busy=false;shownRequest=''}}]))}else if(!q&&shownRequest){shownRequest='';panel.hidden=true}}else if(joinRequest){const q=joinRequest;const j=await api({action:'joinStatus',roomId:q.roomId,requestId:q.requestId,memberId:q.memberId});if(joinRequest!==q)return;if(j.status!=='PENDING'){joinRequest=null;panel.hidden=true;rs(j.status==='APPROVED'?'ได้รับอนุมัติแล้ว · ยังไม่แชร์ GPS':'ผลเข้าห้อง: '+j.status);if(j.status==='APPROVED'){approvedRoom=q;$('host').disabled=true;$('roomChip').hidden=false;$('roomChip').textContent=q.name+' · อนุมัติแล้ว';$('leave').disabled=false}saveSession()}}}catch(e){rs('ตรวจสถานะห้องไม่สำเร็จ')}finally{busy=false}}
-async function restoreSession(){try{const v=JSON.parse(sessionStorage.getItem(sessionKey)||'null');if(!v)return;busy=true;if(v.centralRoom){const q=v.centralRoom;const j=await api({action:'heartbeat',roomId:q.roomId,ownerId:q.ownerId});if(j.status!=='OK'){if(['ROOM_NOT_FOUND','ROOM_EXPIRED','DENIED'].includes(j.status))sessionStorage.removeItem(sessionKey);throw Error(j.status)}centralRoom=q;lastBeat=Date.now();$('roomChip').hidden=false;$('roomChip').textContent=q.name+' · เจ้าของ';$('host').disabled=true;$('leave').disabled=false;rs('กลับเข้าห้องเดิมแล้ว')}else if(v.approvedRoom||v.joinRequest){const q=v.approvedRoom||v.joinRequest;const j=await api({action:'joinStatus',roomId:q.roomId,requestId:q.requestId,memberId:q.memberId});if(j.status==='APPROVED'){approvedRoom=q;$('roomChip').hidden=false;$('roomChip').textContent=q.name+' · อนุมัติแล้ว';$('host').disabled=true;$('leave').disabled=false;rs('กลับเข้าห้องเดิมแล้ว · ยังไม่แชร์ GPS')}else if(j.status==='PENDING'){joinRequest=q;showPanel('บอกเจ้าของห้อง: '+q.code,[['ยกเลิก',()=>{joinRequest=null;saveSession();panel.hidden=true}]]);rs('รอเจ้าของอนุมัติ')}else if(['EXPIRED','ROOM_EXPIRED','ROOM_NOT_FOUND','REJECTED','NOT_FOUND','DENIED'].includes(j.status)){sessionStorage.removeItem(sessionKey);rs('สิทธิ์ห้องเดิมหมดอายุ')}else throw Error(j.status);saveSession()}}catch(e){rs('ยังคืนสถานะห้องไม่ได้: '+e.message)}finally{busy=false}}
-(async()=>{await restoreSession();await tickCentral()})();setInterval(tickCentral,12000);
+const serverURL='https://script.google.com/macros/s/AKfycbzO_naU3rdkfu3xe3graPcSERGQZRZGUZloKf7_tvPouhyUDDfnKTxInyw-lzFPWR-2Lw/exec';function dist(a,b){let r=Math.PI/180,x=(b[0]-a[0])*r,y=(b[1]-a[1])*r,h=Math.sin(x/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,h)))}
+'use strict';
+const $=id=>document.getElementById(id), S=localStorage, key='bnTogether4', uid=()=>crypto.randomUUID();
+const read=()=>JSON.parse(S.getItem(key)||'null');
+let q=read(), v4=false, directory=[], state={}, mode='', busy=false, polling=false, next=0, lastBeat=0, toastTimer, connection='กำลังเชื่อมต่อ', request, gpsWatch=null, fix=null, centered=false, follow=false, picking=false, unread=0, lastChat='', stops=[], map, layer, radarID, trackingHidden=new Set();
+const device=S.bnDevice4||(S.bnDevice4=uid());
+if(!q){
+ const old=JSON.parse(sessionStorage.getItem('bnTogetherSessionV1')||'{}'), prev=old.centralRoom||old.approvedRoom||old.joinRequest;
+ if(prev){q={...prev,pending:!!old.joinRequest,host:!!old.centralRoom};S.setItem(key,JSON.stringify(q))}
+}
+sessionStorage.removeItem('bnTogetherSessionV1');
+const active=()=>q&&!q.pending, host=()=>state.owner??q?.host, gpsOn=()=>S.bnGPS4===(active()?q.roomId:'local'), track=()=>active()&&S.bnTrack4===q.roomId;
+const el=(tag,txt,parent=$('body'))=>{const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e};
+const btn=(txt,fn,parent)=>{const e=el('button',txt,parent);e.type='button';e.onclick=fn;return e};
+const field=(label,value='',n=60)=>{const e=el('input','');e.placeholder=label;e.value=value;e.maxLength=n;return e};
+const select=(arr,value)=>{const e=el('select','');for(const a of arr)e.add(new Option(a,a));e.value=value||arr[0];return e};
+const row=()=>{const e=el('div','');e.className='row';return e};
+function tell(t){$('notice').hidden=false;$('notice').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').hidden=true,3300)}
+function header(){
+ $('room').textContent=q?(q.pending?'รอ · ':host()?'♛ ':'')+q.name+(state.members?' · '+state.members.filter(m=>m.online).length+' คน':''):'เลือกห้อง ＋';
+ $('net').textContent=connection+' · '+(gpsOn()?(fix?(active()?'แชร์ GPS':'GPS ส่วนตัว')+' ±'+Math.round(fix.accuracy)+' ม.':'รอพิกัด'):'GPS ปิด')+(v4?' · 0.4':' · เว็บ 0.4');
+ $('gps').textContent=gpsOn()?'หยุด GPS':active()?'แชร์ GPS':'เปิด GPS';
+ $('talk').textContent='แชต'+(unread?' '+unread:'');
+ $('manage').textContent=request?'รับคน ●':'ห้อง';
+}
+let box=JSON.parse(S.bnGlass4||'{}');
+function fit(){
+ const vv=window.visualViewport,w=vv?.width||innerWidth,h=vv?.height||innerHeight,small=h<=535;
+ Object.assign($('screen').style,{height:h+'px',width:w+'px',top:(vv?.offsetTop||0)+'px',left:(vv?.offsetLeft||0)+'px'});
+ const top=small?6:$('screen').querySelector('header').offsetTop+85;
+ const bottom=small?h-8:document.querySelector('footer').offsetTop-9;
+ const width=Math.min(w-(small?14:82),Math.max(228,box.w||350)),height=Math.min(bottom-top,Math.max(190,box.h||360));
+ Object.assign($('panel').style,{width:width+'px',height:height+'px',left:Math.max(6,Math.min(box.x||10,w-width-(small?6:73)))+'px',top:Math.max(top,Math.min(box.y??bottom-height,bottom-height))+'px'});
+ map?.invalidateSize({pan:false});
+}
+for(const id of ['handle','resize']){
+ const node=$(id);
+ node.onpointerdown=e=>{
+  node.setPointerCapture(e.pointerId);
+  const p=$('panel'),x=p.offsetLeft,y=p.offsetTop,h=p.offsetHeight,w=p.offsetWidth;
+  node.onpointermove=f=>{
+   const dx=f.clientX-e.clientX,dy=f.clientY-e.clientY;
+   Object.assign(box,id==='handle'?{x:x+dx,y:y+dy}:{w:w+dx,h:h-dy,y:y+dy});fit()
+  };
+  node.onlostpointercapture=()=>{node.onpointermove=null;S.bnGlass4=JSON.stringify(box)};
+ };
+}
+function openPanel(m,title){
+ mode=m;$('panel').hidden=false;$('screen').classList.add('open');$('handle').textContent=title;
+ $('chat').hidden=m!=='chat';$('body').hidden=m==='chat';$('body').replaceChildren();fit()
+}
+function fold(){mode='';$('panel').hidden=true;$('screen').classList.remove('open');fit()}
+$('fold').onclick=fold;
+window.onresize=fit;visualViewport?.addEventListener('resize',fit);visualViewport?.addEventListener('scroll',fit);
+document.body.classList.toggle('dark',S.bnDark==='1');
+$('theme').onclick=()=>S.bnDark=document.body.classList.toggle('dark')?'1':'0';
+async function api(action,extra={}){
+ const data={action,device,nickname:S.bnName4,roomId:q?.roomId,memberId:q?.memberId||q?.ownerId,ownerId:q?.ownerId||(host()?q?.memberId:undefined),...extra};
+ const get=action==='rooms';
+ const res=await fetch(serverURL+(get?'?action=rooms':''),{cache:'no-store',signal:AbortSignal.timeout(20000),...get?{}:{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)}});
+ const j=await res.json();v4=j.version===4;
+ if(!['OK','APPROVED','REJECTED','PENDING','EXPIRED','IN_ROOM'].includes(j.status))throw Error(j.status||'ERROR');
+ return j
+}
+function error(e){return ({ROOM_EXPIRED:'ห้องหมดอายุ',ROOM_NOT_FOUND:'ปิดห้องแล้ว',DENIED:'ตรวจสิทธิ์ห้องไม่ผ่าน',BUSY:'ระบบกำลังทำงาน ลองใหม่อีกครั้ง',ERROR:'ตรวจการตั้งค่า Apps Script',HOST_OFFLINE:'รอเจ้าของออนไลน์',NOT_FOUND:'ไม่พบคำขอ',INVALID_PIN:'ตรวจหมุดหรือจำนวนหมุด',DENIED_PIN:'ไม่มีสิทธิ์แก้หมุด'})[e.message]||'เชื่อมต่อไม่สำเร็จ ลองใหม่'}
+async function job(fn){
+ if(busy)return tell('กำลังดำเนินการ…');
+ busy=true;connection='กำลังดำเนินการ…';header();
+ try{await fn()}catch(e){tell(connection=error(e))}finally{busy=false;header();next=0}
+}
+function change(value){
+ stopWatch();resetGPS=false;delete S.bnClear4;delete S.bnGPS4;delete S.bnTrack4;
+ if(q)delete S['draft'+q.roomId];
+ q=value;if(q)S.setItem(key,JSON.stringify(q));else S.removeItem(key);
+ state={};request=null;fix=null;centered=false;unread=0;lastChat='';stops=[];$('log').replaceChildren();$('msg').value='';layer?.clearLayers();fold();header();next=0
+}
+window.onstorage=e=>{if([key,'bnGPS4','bnTrack4'].includes(e.key))location.reload()};
+function lobby(){
+ openPanel('room',q?.name||'ห้องที่เปิดอยู่');
+ if(q?.pending){
+  el('p','บอกเลขนี้กับเจ้าของห้อง');el('h2',q.code);
+  btn('ยกเลิกคำขอ',()=>job(async()=>{if(v4){const j=await api('cancel',{requestId:q.requestId});if(j.status==='APPROVED')return}change(null);lobby()}));return
+ }
+ if(active()){
+  el('small',(host()?'♛ เจ้าของห้อง':'สมาชิก')+' · '+(v4?'ระบบ 0.4':'รอตรวจระบบ 0.4'));
+  if(request){
+   el('div',(request.name||'เพื่อน')+' ขอเข้า · เลือกเลขที่เพื่อนบอก');
+   const group=row(),r=request;
+   for(const code of [...r.options,'ปฏิเสธ'])btn(code,()=>job(async()=>{
+    const j=await api('approve',{requestId:r.requestId,code});request=null;tell(j.status==='APPROVED'?'รับเข้าห้องแล้ว':'ไม่ได้รับเข้าห้อง');lobby()
+   }),group)
+  }
+  el('div','').id='members';roster();
+  btn('คัดลอกลิงก์เชิญ',async()=>{const url=location.origin+location.pathname+'?room='+encodeURIComponent(q.roomId);try{await navigator.clipboard.writeText(url);tell('คัดลอกแล้ว')}catch{prompt('ลิงก์เชิญ',url)}});
+  btn('ออกจากห้อง',()=>leave(false));if(host()&&v4)btn('ปิดห้องสำหรับทุกคน',()=>leave(true));
+  btn('ล้างสิทธิ์ในเครื่อง',()=>{if(confirm('ล้างเฉพาะเครื่องนี้ อาจกลับห้องเดิมไม่ได้ ใช้เมื่อห้องหมดอายุเท่านั้น'))change(null)});
+  return
+ }
+ const nick=field('ชื่อของคุณ',S.bnName4||'',24),name=field('ตั้งชื่อห้องใหม่','',32);
+ nick.oninput=()=>S.bnName4=nick.value.trim();
+ btn('＋ สร้างห้อง',()=>enter(null,name.value.trim())).className='hot';
+ el('small','แตะชื่อห้องเพื่อขอเข้า · เลื่อนแนวนอน');
+ const strip=row();strip.id='strip';roomsUI();
+ btn('↻ โหลดห้องใหม่',()=>{next=0;tell('กำลังโหลด…')})
+}
+function roomsUI(){
+ if(!$('strip'))return;
+ const s=$('strip'),x=s.scrollLeft;s.replaceChildren();
+ const invite=new URLSearchParams(location.search).get('room');
+ for(const r of directory.slice().sort((a,b)=>Number(b.roomId===invite)-Number(a.roomId===invite))){
+  const b=btn((r.roomId===invite?'✉ ':'')+(r.online?'🟢 '+r.online+' · ':'')+r.name+(r.accepting===false?' · รอเจ้าของ':''),()=>enter(r),s);b.disabled=r.accepting===false
+ }
+ if(!directory.length)s.textContent='ยังไม่มีห้องออนไลน์';s.scrollLeft=x
+}
+function enter(room,name){
+ if(q||read())return tell('ออกจากห้องเดิมก่อน');
+ if(!S.bnName4||!room&&!name)return tell('กรอกชื่อให้ครบ');
+ job(async()=>{
+  const start=async()=>{
+   if(read())return location.reload();
+   const j=await api(room?'requestJoin':'createRoom',room?{roomId:room.roomId}:{name});
+   const pending=!!room&&j.status!=='IN_ROOM';
+   change({...j,name:j.name||room?.name,roomId:j.roomId||room?.roomId,pending,host:!!j.ownerId});
+   connection=pending?'รอยืนยัน':'เข้าห้องแล้ว';if(pending)lobby();else tell('เข้าห้องแล้ว · แตะแชร์ GPS เมื่อพร้อม')
+  };
+  if(navigator.locks)await navigator.locks.request(key,start);else await start()
+ })
+}
+function leave(close){
+ if(!confirm(close?'ปิดห้องและล้างแชต หมุด และพิกัดของทุกคน?':'ออกจากห้องและหยุดแชร์?'))return;
+ job(async()=>{await api(close?'closeRoom':'leaveRoom');change(null);connection='ออกแล้ว';lobby()})
+}
+$('room').onclick=$('manage').onclick=lobby;
+let lastSeq=0,seq=0,resetGPS=false,sendId='',lastErr='',latest=0;
+const points=()=>[...(state.gps||[]).filter(p=>p.id!==state.self||gpsOn()&&!fix),...(fix&&gpsOn()?[{...fix,id:state.self||'self',name:S.bnName4||'ฉัน'}]:[])];
+const pos=p=>[p.lat,p.lng];
+const coords=p=>pos(p).map(v=>v.toFixed(5)).join(', ');
+const age=p=>Math.max(0,Date.now()-p.time);
+const clock=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const stamp=p=>age(p)<60000?'สด · '+clock(p.time):'ล่าสุด '+clock(p.time)+' · '+Math.floor(age(p)/60000)+' นาทีที่แล้ว';
+const colors=['#ca470b','#1368cd','#9629bb','#008869','#b22259','#775635'];
+const color=p=>colors[(state.members||points()).findIndex(m=>m.id===p.id)%colors.length]||colors[0];
+function roster(){
+ const out=$('members');if(!out)return;
+ out.replaceChildren();
+ const list=state.members||points();
+ if(!list.length)el('small','รอพิกัด · ให้แต่ละคนกดแชร์ GPS',out);
+ for(const m of list){
+  const p=points().find(g=>g.id===m.id);
+  const b=btn((m.online===false?'⚪ ':m.online?'🟢 ':'')+m.name+(m.owner?' ♛':'')+(m.id===state.self?' · ฉัน':''),()=>p?focusPoint(p):tell('ยังไม่มีพิกัดที่แชร์'),out);
+  b.style.cssText='display:block;width:100%;text-align:left;margin-bottom:8px;border-left:5px solid '+color(m);
+  el('small',p?coords(p)+' · '+stamp(p):'ยังไม่มีพิกัด',b)
+ }
+}
+function focusPoint(p){
+ if(!map)return tell('โหลดแผนที่ไม่ได้');
+ follow=false;fold();map.setView(pos(p),17);tell(p.name+' · '+(p.time?stamp(p):coords(p)))
+}
+function draw(){
+ if(!layer)return;
+ layer.clearLayers();
+ const all=points(), used={};
+ for(const p of [...all,...state.pins||[]]){
+  const person=!!p.time, c=person?color(p):/^#[0-9a-f]{6}$/i.test(p.color)?p.color:'#b94309';
+  const stale=person&&age(p)>=60000;
+  if(person&&!trackingHidden.has(p.id)){
+   const line=p.id===state.self?state.gps?.find(g=>g.id===p.id)?.trail:p.trail;
+   let segment=[];
+   for(const v of line||[]){
+    if(segment.length&&v.time-segment.at(-1).time>60000){L.polyline(segment.map(pos),{color:c,weight:3}).addTo(layer);segment=[]}
+    segment.push(v)
+   }
+   if(segment.length>1)L.polyline(segment.map(pos),{color:c,weight:3}).addTo(layer)
+  }
+  const tag=document.createElement('span');
+  tag.textContent=(person?'':p.icon+' ')+p.name+(person?(stale?' · ล่าสุด '+clock(p.time):Number.isFinite(p.speed)?' '+Math.round(p.speed)+' กม./ชม.':''):' · '+p.state);
+  tag.style.borderLeft='4px solid '+c;tag.style.paddingLeft='5px';
+  const cell=map.latLngToLayerPoint(pos(p)).divideBy(45).round().toString(),n=used[cell]||0;used[cell]=n+1;
+  L.circleMarker(pos(p),{radius:person?9:7,color:'white',weight:3,fillColor:stale?'#777':c,fillOpacity:1})
+   .addTo(layer).bindTooltip(tag,{permanent:true,interactive:true,direction:'top',offset:[0,-9-30*n],className:'tag',opacity:stale?.8:1}).on('click',()=>details(p))
+ }
+ if(all.length&&(!centered||all.some(p=>p.id!==state.self&&p.id!=='self')&&centered===1)){fitAll();centered=all.some(p=>p.id!==state.self&&p.id!=='self')?2:1}
+}
+function fitAll(){
+ const all=points();if(!all.length)return tell('ยังไม่มีคนแชร์ GPS');
+ follow=false;map?.fitBounds(all.map(pos),{maxZoom:17,paddingTopLeft:[56,140],paddingBottomRight:[94,108]})
+}
+try{
+ map=L.map('map',{zoomControl:false}).setView([13.75,100.5],11);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ layer=L.layerGroup().addTo(map);map.on('dragstart',()=>follow=false);
+ map.on('contextmenu',e=>editPin(e.latlng));map.on('click',e=>{if(picking){picking=false;editPin(e.latlng)}});
+}catch{tell('แผนที่โหลดไม่ได้ · ยังดูพิกัดในห้องได้')}
+function stopWatch(){if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}
+function startGPS(){
+ stopWatch();if(!gpsOn())return;
+ if(!navigator.geolocation)return tell('เครื่องนี้ไม่รองรับ GPS');
+ gpsWatch=navigator.geolocation.watchPosition(({coords:c,timestamp})=>{
+  if(!gpsOn())return;
+  if(!fix)next=0;
+  fix={lat:c.latitude,lng:c.longitude,accuracy:c.accuracy,time:timestamp,speed:c.speed>=0&&c.speed!=null?3.6*c.speed:null};
+  draw();roster();if(follow)map?.panTo(pos(fix));header()
+ },e=>{tell(e.code===1?'กรุณาอนุญาตตำแหน่งในเบราว์เซอร์':'ยังหาตำแหน่งไม่ได้');if(e.code===1)disableGPS()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})
+}
+function disableGPS(){
+ stopWatch();delete S.bnGPS4;delete S.bnTrack4;fix=null;
+ if(active()){S.bnClear4=q.roomId;resetGPS=true;next=0;connection='รอลบพิกัดจากห้อง'}
+ draw();roster();header()
+}
+$('gps').onclick=()=>{
+ if(gpsOn())return disableGPS();
+ if(active()&&!confirm('แชร์พิกัดกับสมาชิกห้องนี้และกลับมาแชร์เมื่อเปิดเว็บอีกครั้ง? เก็บตำแหน่งล่าสุดเมื่อขาดการเชื่อมต่อสูงสุด 5 ชม.'))return;
+ S.bnGPS4=active()?q.roomId:'local';delete S.bnClear4;resetGPS=false;follow=true;startGPS();header()
+};
+$('locme').onclick=()=>{const p=fix||points().find(g=>g.id===state.self);if(!p)return tell('เปิด GPS แล้วรอพิกัด');focusPoint(p);follow=true};
+$('locboth').onclick=()=>{fold();fitAll()};
+$('gpsInfo').onclick=()=>{
+ openPanel('info','ข้อมูลทริป');
+ el('p',fix?coords(fix)+' · ±'+Math.round(fix.accuracy)+' ม. · '+stamp(fix):'ยังไม่มีพิกัดเครื่องนี้');
+ el('small','จอดับอาจหยุดส่ง GPS เมื่อเปิดเว็บจะลองเชื่อมต่อใหม่');
+ if(active()&&v4&&gpsOn())btn(track()?'หยุดและล้างเส้นทางของฉัน':'แชร์รอยทาง 120 จุดล่าสุด',()=>{if(track())delete S.bnTrack4;else S.bnTrack4=q.roomId;next=0;fold()});
+ for(const p of points())btn((trackingHidden.has(p.id)?'แสดง':'ซ่อน')+' รอยทาง '+p.name,()=>{if(trackingHidden.has(p.id))trackingHidden.delete(p.id);else trackingHidden.add(p.id);draw();fold()})
+};
+function renderChat(){
+ const messages=state.chat||[],last=messages.at(-1)?.id;
+ if(last===lastChat)return;
+ const log=$('log'),bottom=log.scrollHeight-log.scrollTop-log.clientHeight<48;
+ if(mode!=='chat')unread+=messages.slice(messages.findIndex(m=>m.id===lastChat)+1).filter(m=>m.sender!==state.self).length;
+ lastChat=last;log.replaceChildren();
+ for(const m of messages){
+  const mine=m.sender===state.self,e=el('div','',log);
+  if(mine)e.className='mine';el('small',(mine?'ฉัน':m.name)+' · '+clock(m.time),e);e.append(document.createTextNode(m.message))
+ }
+ if(bottom||messages.at(-1)?.sender===state.self)log.scrollTop=log.scrollHeight;
+}
+$('talk').onclick=()=>{
+ if(!active()){lobby();return tell('เข้าห้องก่อนแชต')}
+ openPanel('chat','แชตรวม · '+q.name);unread=0;header();$('log').scrollTop=$('log').scrollHeight;
+};
+for(const label of ['รับทราบ','ถึงแล้ว','รอด้วย','หลงทาง'])btn(label,()=>{$('msg').value=label;$('msg').oninput()},$('quick'));
+if(active())$('msg').value=S['draft'+q.roomId]||'';
+$('msg').oninput=()=>{sendId='';if(active())S['draft'+q.roomId]=$('msg').value};
+$('send').onsubmit=e=>{
+ e.preventDefault();const raw=$('msg').value,message=raw.trim();
+ if(!message||!active()||busy)return;
+ const client=sendId||(sendId=uid());
+ job(async()=>{
+  $('submit').disabled=true;$('submit').textContent='ส่ง…';
+  try{
+   const j=await sync({message,client});
+   if(!j.chat?.some(m=>m.sender===j.self&&(v4?m.client===client:m.message===message)))throw Error('NO_ACK');
+   if($('msg').value===raw){$('msg').value='';$('msg').oninput()}
+   tell('ส่งแล้ว');$('submit').textContent='ส่ง'
+  }catch(e){$('submit').textContent='ลองส่ง';throw e}finally{$('submit').disabled=false}
+ })
+};
+function requests(j){
+ const old=request?.requestId;request=j.requests?.[0];
+ if(old!==request?.requestId){if(request)tell('มีคำขอเข้า · แตะรับคน');if(mode==='room')lobby()}
+}
+async function sync(extra={}){
+ const current=q,id=++seq,clear=resetGPS||S.bnClear4===q.roomId;
+ const gps=clear?null:gpsOn()&&fix&&age(fix)<60000?fix:undefined;
+ const j=await api('liveSync',{gps,track:track(),...extra});
+ if(q!==current||id<lastSeq)return j;
+ if(j.status!=='OK'||!Array.isArray(j.gps))throw Error('ERROR');
+ lastSeq=id;state=j;latest=Date.now();
+ if(clear){resetGPS=false;delete S.bnClear4}
+ connection=v4?'🟢 ออนไลน์ '+j.members.filter(m=>m.online).length+'/'+j.members.length:'เชื่อมต่อ · หลังบ้านเดิม';
+ if(v4){const ownerChanged=q.host!==j.owner;q.host=j.owner;if(ownerChanged){S.setItem(key,JSON.stringify(q));if(mode==='room')lobby()}requests(j)}
+ renderChat();draw();roster();header();if(mode==='radar')radar();return j
+}
+async function tick(){
+ if(document.hidden||polling||busy||Date.now()<next)return;
+ polling=true;next=Date.now()+(active()?6500:q?3000:18000);
+ const cur=q;
+ try{
+  if(!q){
+   const j=await api('rooms');if(q||busy)return;
+   directory=j.rooms||[];connection=directory.length+' ห้อง'+(v4?'ออนไลน์':' · หลังบ้านเดิม');roomsUI()
+  }else if(q.pending){
+   const j=await api('joinStatus',{requestId:q.requestId});if(q!==cur||busy)return;
+   if(j.status==='APPROVED'){change({...q,pending:false});tell('เข้าห้องแล้ว · กดแชร์ GPS')}
+   else if(j.status!=='PENDING'){change(null);tell('คำขอหมดอายุหรือถูกปฏิเสธ');lobby()}
+   else connection='รอยืนยัน '+q.code
+  }else{
+   if(!v4&&q.ownerId&&Date.now()-lastBeat>45000){await api('heartbeat');lastBeat=Date.now()}
+   if(q!==cur)return;
+   await sync();
+   if(q===cur&&!v4&&host()){const j=await api('pendingRequests');if(q===cur)requests(j)}
+  }
+ }catch(e){
+  if(cur!==q)return;
+  connection=error(e);
+  if(['ROOM_NOT_FOUND','EXPIRED','NOT_FOUND','REJECTED'].includes(e.message)){change(null);lobby()}
+  else next=Date.now()+7000
+ }finally{polling=false;header()}
+}
+function resume(){if(!document.hidden){next=0;startGPS();tick();fit()}}
+document.addEventListener('visibilitychange',resume);window.ononline=resume;window.onpageshow=resume;
+setInterval(tick,900);setInterval(()=>{if(active()&&latest&&Date.now()-latest>30000){connection='ขาดการเชื่อมต่อ · ล่าสุด '+clock(latest);header()}draw();roster()},15000);
+function radar(){
+ const all=points(),a=all.find(p=>p.id===radarID)||all.find(p=>p.id===state.self)||all[0], scroll=$('body').scrollTop;
+ openPanel('radar','เรดาร์ · ระยะตรง');
+ if(!a)return el('p','ยังไม่มีพิกัดที่แชร์');
+ const group=row();
+ for(const p of all)btn((p===a?'● ':'')+p.name,()=>{radarID=p.id;radar()},group);
+ el('small','วัดจาก '+a.name+' · '+stamp(a));
+ const rad=Math.PI/180;
+ for(const p of [...all,...state.pins||[]].filter(p=>p!==a).sort((u,v)=>dist(pos(a),pos(u))-dist(pos(a),pos(v)))){
+  const d=dist(pos(a),pos(p)),x=a.lat*rad,y=p.lat*rad,l=(p.lng-a.lng)*rad;
+  const angle=Math.atan2(Math.sin(l)*Math.cos(y),Math.cos(x)*Math.sin(y)-Math.sin(x)*Math.cos(y)*Math.cos(l))/rad;
+  const direction=['เหนือ','ตอ.เฉียงเหนือ','ตะวันออก','ตอ.เฉียงใต้','ใต้','ตต.เฉียงใต้','ตะวันตก','ตต.เฉียงเหนือ'][(Math.round(angle/45)+8)%8];
+  const b=btn(p.name+' · '+(d<1000?Math.round(d)+' ม.':(d/1000).toFixed(2)+' กม.')+' '+direction,()=>details(p));
+  el('small',p.time?stamp(p):p.state,b)
+ }
+ $('body').scrollTop=scroll
+}
+$('locfriend').onclick=radar;
+function details(p){
+ openPanel('detail',p.name);
+ el('div',coords(p));el('small',p.time?stamp(p)+(p.accuracy?' ±'+Math.round(p.accuracy)+' ม.':''):[p.state,p.note].filter(Boolean).join(' · '));
+ btn('ดูบนแผนที่',()=>focusPoint(p));
+ if(!p.time&&p.by&&(host()||p.by===state.self))btn('แก้ไขหมุด',()=>editPin(p));
+ if(!p.by)btn('ปักหมุดที่นี่',()=>editPin({lat:p.lat,lng:p.lng,name:p.name}));
+ if(stops.length<3)btn('เพิ่มทางผ่าน ลำดับ '+(stops.length+1),()=>{stops.push(coords(p));tell('เพิ่มแล้ว');fold()});
+ if(stops.length)btn('ล้างทางผ่าน '+stops.length+' จุด',()=>{stops=[];details(p)});
+ el('small','เปิดพิกัดนี้ใน Google Maps · ใช้เส้นทางที่รองรับในพื้นที่');
+ const group=row();
+ for(const [name,travelmode] of [['เดิน','walking'],['รถ','driving'],['จักรยาน','bicycling']])btn(name,()=>{
+  const params=new URLSearchParams({api:1,destination:pos(p).join(','),travelmode,...stops.length?{waypoints:stops.join('|')}:{}});
+  window.open('https://www.google.com/maps/dir/?'+params,'_blank','noopener,noreferrer')
+ },group)
+}
+function pins(){
+ openPanel('pins','หมุดร่วม · '+(state.pins?.length||0));
+ btn('＋ เลือกจุดบนแผนที่',()=>{fold();picking=true;tell('แตะตำแหน่งที่ต้องการ')});
+ if(fix)btn('ปักที่พิกัดของฉัน',()=>editPin(fix));
+ btn('ค้นหาสถานที่',searchPanel);
+ for(const p of state.pins||[])btn(p.icon+' '+p.name+' · '+p.state,()=>details(p))
+}
+$('pins').onclick=$('meet').onclick=pins;
+function editPin(p){
+ picking=false;
+ if(!active()||!v4)return tell('หมุดร่วมต้องเข้าห้องและใช้หลังบ้าน 0.4');
+ openPanel('edit','ปักหมุดร่วม');
+ const name=field('ชื่อหมุด',p.name),icons=field('สัญลักษณ์ เช่น 🚩',p.icon||'📍',6),shade=field('สี',p.color||'#ce4709');shade.type='color';
+ const note=field('รายละเอียด',p.note,140),status=select(['นัดพบ','เฝ้าระวัง','ผ่านแล้ว','รอตรวจ','เสร็จแล้ว','อื่น ๆ'],p.state);
+ function save(remove){
+  if(!remove&&!name.value.trim())return tell('ตั้งชื่อหมุดก่อน');
+  job(async()=>{await sync({pin:{lat:p.lat,lng:p.lng,id:p.by?p.id:undefined,remove,name:name.value,icon:icons.value,color:shade.value,note:note.value,state:status.value}});fold();tell(remove?'ลบแล้ว':'แชร์หมุดแล้ว')})
+ }
+ btn('บันทึกหมุด',()=>save(false)).className='hot';if(p.by)btn('ลบหมุด',()=>confirm('ลบหมุดนี้?')&&save(true))
+}
+const placeCache=new Map();let searched=0;
+function normalize(s){
+ return s.trim().replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664).replace(/พระราม\s*สอง/g,'พระราม 2').replace(/เซ[็]?น[ทต](?:รั[ลน]|ั[นล]|รัลล์)?\s*พระราม\s*2|central\s*rama\s*(ii|2)/ig,'Central Rama 2').replace(/โรงบาล|รพ\.?\s*/g,'โรงพยาบาล').replace(/ปั้ม/g,'ปั๊ม')
+}
+function searchPanel(){
+ openPanel('search','ค้นหาสถานที่');
+ const input=field('ชื่อสถานที่ หรือ lat,lng','',150);
+ const go=btn('ค้นหา',search), out=el('div','');
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go.click()};
+ async function search(){
+  const term=normalize(input.value);if(!term)return;
+  const parts=term.split(/[,\s]+/).map(Number);
+  if(parts.length===2&&Math.abs(parts[0])<=90&&Math.abs(parts[1])<=180)return details({lat:parts[0],lng:parts[1],name:term});
+  out.replaceChildren();go.disabled=true;go.textContent='กำลังค้นหา…';
+  try{
+   let rows=placeCache.get(term);
+   if(!rows){
+    if(Date.now()-searched<1800)return tell('รอสักครู่ก่อนค้นหาอีกครั้ง');
+    searched=Date.now();
+    const opts={format:'jsonv2',q:term,limit:6,'accept-language':'th,en'};
+    if(map&&/ปั๊ม|ร้านอาหาร|โรงพยาบาล$|คาเฟ่/.test(term)){
+     const b=map.getBounds().pad(.7);opts.viewbox=[b.getWest(),b.getNorth(),b.getEast(),b.getSouth()].join(',')
+    }
+    const res=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams(opts),{signal:AbortSignal.timeout(13000)});
+    rows=await res.json();placeCache.set(term,rows)
+   }
+   el('small',term+' · © OpenStreetMap contributors',out);
+   for(const item of rows){
+    const p={name:item.display_name,lat:+item.lat,lng:+item.lon};
+    const b=btn(p.name,()=>{map?.setView(pos(p),16);details(p)},out);b.style.cssText='width:100%;margin:6px 0;text-align:left'
+   }
+   if(!rows.length)el('p','ไม่พบ ลองเพิ่มเขตหรือจังหวัด หรือกดค้างบนแผนที่',out)
+  }catch{el('p','ค้นหาไม่ได้ในขณะนี้',out)}
+  finally{go.disabled=false;go.textContent='ค้นหา'}
+  btn('ค้นต่อใน Google Maps',()=>window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(term),'_blank','noopener,noreferrer'),out)
+ }
+}
+$('searchToggle').onclick=searchPanel;
+header();fit();if(!active())lobby();tick();
 
-const liveBar=document.createElement('div');
-liveBar.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 9px;font-size:11px;flex:none;border-bottom:1px solid #8884';
-const roomLamp=document.createElement('span'),gpsLamp=document.createElement('span');liveBar.append(roomLamp,gpsLamp);document.querySelector('header').after(liveBar);
-let lastRoomOK=0;
-const originalApi=api;
-api=async function(data){const j=await originalApi(data);if((centralRoom||approvedRoom)&&['OK','APPROVED'].includes(j.status)&&['heartbeat','pendingRequests','joinStatus'].includes(data.action))lastRoomOK=Date.now();return j};
-function paintLive(){const q=centralRoom||approvedRoom||joinRequest;const active=!!(centralRoom||approvedRoom);const fresh=active&&Date.now()-lastRoomOK<90000;roomLamp.textContent=(fresh?'🟢 ':q||creatingRoom?'🟡 ':'⚪ ')+(q?q.name+' · '+(centralRoom?'👑 เจ้าของ':approvedRoom?'สมาชิก':'รออนุมัติ'):creatingRoom?'กำลังสร้างห้อง':'ยังไม่ได้เข้าห้อง')+(active&&!fresh?' · รอยืนยัน':'');gpsLamp.textContent=watch!==null?(own&&Date.now()-Number(own.t)<30000?'🟢 GPS เครื่องนี้':'🟡 รอพิกัด'):'⚪ GPS ปิด';$('roomChip').style.outline=active?'2px solid #e96e32':'';}
-setInterval(paintLive,500);paintLive();
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;b.animate([{transform:'scale(.94)',filter:'brightness(.85)'},{transform:'scale(1)',filter:'brightness(1)'}],{duration:220});},true);
-
-const seenCentralChat=new Set();let chatRoomKey='';function renderCentralChat(j){const q=centralRoom||approvedRoom;if(!q)return;if(chatRoomKey!==q.roomId){chatRoomKey=q.roomId;seenCentralChat.clear();$('chatlog').replaceChildren()}for(const m of j.chat||[]){if(seenCentralChat.has(m.id))continue;seenCentralChat.add(m.id);addChat(m.sender===j.self?'ฉัน':'เพื่อน',String(m.message||''))}}let chatPolling=false;async function pollCentralChat(){const q=centralRoom||approvedRoom;if(!q||document.hidden||chatPolling)return;chatPolling=true;try{const j=await api({action:'liveSync',roomId:q.roomId,memberId:q.memberId||q.ownerId});if((centralRoom||approvedRoom)?.roomId===q.roomId&&j.status==='OK')renderCentralChat(j)}catch(e){}finally{chatPolling=false}}setInterval(pollCentralChat,12000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollCentralChat()});
-
-function bnFitViewport(){document.documentElement.style.setProperty('--bnViewport',Math.round(window.visualViewport?.height||window.innerHeight)+'px');requestAnimationFrame(()=>{if(map)map.invalidateSize({pan:false});clampChat()})}window.visualViewport?.addEventListener('resize',bnFitViewport);window.addEventListener('resize',bnFitViewport);bnFitViewport();
-
-function resumeGPS(){if(document.hidden||!wantsGPS()||leavingRoom)return;if(watch===null||!own||Date.now()-Number(own.t)>30000)startGPS(false)}document.addEventListener('visibilitychange',resumeGPS);window.addEventListener('online',resumeGPS);window.addEventListener('pageshow',resumeGPS);setInterval(resumeGPS,30000);resumeGPS();
-</script></html>
+</script>
